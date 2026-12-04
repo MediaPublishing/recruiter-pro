@@ -4,7 +4,7 @@ Eine einzige Datei, keine Installation: `Recruiter-Pro.html`. Alle Daten bleiben
 
 ## In fünf Schritten
 
-1. **Datei speichern:** `Recruiter-Pro.html` (aus dem Mailanhang) z. B. in „Dokumente“ ablegen. Nicht im Mailprogramm öffnen, sondern erst speichern.
+1. **Datei herunterladen:** [Recruiter-Pro.html herunterladen](https://github.com/MediaPublishing/recruiter-pro/releases/latest/download/Recruiter-Pro.html). Der Link lädt immer die neueste Version. Die Datei landet in „Downloads“; am besten nach „Dokumente“ verschieben.
 2. **Öffnen:** Doppelklick. Sie öffnet sich in Edge oder Chrome. Tipp: als Lesezeichen speichern.
 3. **AI-Schlüssel anlegen:** Auf [console.anthropic.com](https://console.anthropic.com) anmelden, unter „Billing“ ein kleines Guthaben (z. B. 20 USD) aufladen und ein monatliches Ausgabenlimit setzen, dann unter „API Keys“ einen Schlüssel erstellen und kopieren.
 4. **Einrichten:** In der App links auf „Einstellungen“, Anbieter „Claude“, Modell „Claude Sonnet 5.5“, Schlüssel einfügen, „Verbindung testen“. Es muss „✓ Verbindung steht“ erscheinen. Dann „Speichern“.
@@ -30,7 +30,7 @@ Kennzeichnungen: **✓ belegt** = Adresse steht wörtlich auf der Quelle. **⚠ 
 
 ## Anleitung für deinen AI-Agenten (zum Kopieren)
 
-> Hilf mir, die lokale Web-App „Recruiter Pro“ zu testen. Sie ist eine einzelne Datei `Recruiter-Pro.html`, die ich im Browser (Edge oder Chrome) per Doppelklick öffne; sie braucht keine Installation und keinen Server.
+> Hilf mir, die lokale Web-App „Recruiter Pro“ zu testen. Sie ist eine einzelne Datei `Recruiter-Pro.html` (Download: https://github.com/MediaPublishing/recruiter-pro/releases/latest/download/Recruiter-Pro.html), die ich im Browser (Edge oder Chrome) per Doppelklick öffne; sie braucht keine Installation und keinen Server.
 >
 > 1. Führe mich Schritt für Schritt durch: Datei speichern und öffnen, auf console.anthropic.com ein Guthaben mit Ausgabenlimit einrichten und einen API-Schlüssel erstellen, den Schlüssel in der App unter „Einstellungen“ eintragen und „Verbindung testen“.
 > 2. Wichtig: Den API-Schlüssel gebe ich nur in die App ein, niemals in diesen Chat. Frag mich nicht danach.
