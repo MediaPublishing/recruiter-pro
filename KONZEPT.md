@@ -80,3 +80,5 @@ Umfang der Browser-Version, genau nach dem gewünschten Ablauf:
 6. Anhalten und Fortsetzen, Protokoll, Verbrauch und Kostenschätzung, gespeicherte Suchen, Sicherung als Datei.
 
 Grenzen: Vollständigkeit lässt sich mit Websuche nicht garantieren, nur annähern. Der API-Schlüssel liegt im Browserspeicher dieses Computers. Während einer Suche muss der Tab geöffnet bleiben.
+
+Nachtrag Abo-Modus: Bestehende Abos (Claude Pro, ChatGPT Plus, Gemini, Perplexity) lassen sich weder technisch noch laut Nutzungsbedingungen direkt an fremde Programme anbinden. Deshalb ist der Abo-Modus voreingestellt: Die App erzeugt jeden Suchauftrag, kopiert ihn in die Zwischenablage und öffnet das Abo im zweiten Tab; die Antwort wird zurückkopiert, geprüft und übernommen. Pro Region ein Auftrag, danach ein Auftrag je fünf Organisationen. Für den automatischen Betrieb gibt es API-Schlüssel für Claude, ChatGPT, Gemini (Gratis-Kontingent) und OpenRouter; alle vier sind aus der lokal geöffneten Datei erreichbar (geprüft mit ungültigem Schlüssel).

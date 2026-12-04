@@ -96,6 +96,8 @@ dialog::backdrop{background:rgba(15,22,40,.45)}
 .steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .steps span{background:#fff;border-radius:8px;padding:5px 10px;font-size:13.5px}
 .steps b{color:var(--blue);margin-right:4px}
+.mstep{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.mstep .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;margin-top:6px}
 .hidden{display:none!important}
 @media (max-width:900px){.app{grid-template-columns:1fr} aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap} .brand{margin:0 10px 0 0} .side-foot{display:none} .grid{grid-template-columns:1fr} main{padding:18px}}
 </style>
@@ -260,25 +262,44 @@ dialog::backdrop{background:rgba(15,22,40,.45)}
   <div class="card">
     <h2>AI-Anbieter</h2>
     <div class="grid">
-      <div>
-        <label class="f" for="provider">Anbieter</label>
+      <div class="full">
+        <label class="f" for="provider">Womit soll recherchiert werden?</label>
         <select id="provider">
-          <option value="anthropic">Claude (Anthropic), empfohlen</option>
-          <option value="openai">ChatGPT (OpenAI)</option>
+          <option value="abo">Mein bestehendes Abo: Claude, ChatGPT, Gemini oder Perplexity (ohne Schlüssel)</option>
+          <option value="anthropic">Claude mit API-Schlüssel (läuft automatisch)</option>
+          <option value="openai">ChatGPT mit API-Schlüssel (läuft automatisch)</option>
+          <option value="gemini">Gemini mit API-Schlüssel (Google-Konto genügt, Gratis-Kontingent)</option>
+          <option value="openrouter">OpenRouter mit API-Schlüssel (viele Modelle, ein Konto)</option>
         </select>
       </div>
-      <div>
-        <label class="f" for="model">Modell</label>
-        <select id="model"></select>
+      <div class="full" id="aboFields">
+        <div class="grid">
+          <div>
+            <label class="f" for="aboSite">Welches Abo nutzt du?</label>
+            <select id="aboSite">
+              <option value="claude">Claude (claude.ai)</option>
+              <option value="chatgpt">ChatGPT (chatgpt.com)</option>
+              <option value="gemini">Gemini (gemini.google.com)</option>
+              <option value="perplexity">Perplexity (perplexity.ai)</option>
+            </select>
+          </div>
+          <div class="small muted" style="align-self:end">Im Browser bei deinem Abo angemeldet sein, das reicht.</div>
+        </div>
+        <div class="notice ok small" style="margin:12px 0 0">So funktioniert der Abo-Modus: Recruiter Pro kopiert jeden Suchauftrag und öffnet dein AI-Abo in einem zweiten Tab. Dort einfügen (Strg+V) und absenden, danach die fertige Antwort kopieren und in Recruiter Pro einfügen. Keine Zusatzkosten, kein neues Konto. Abos wie Claude Pro oder ChatGPT Plus lassen sich nicht direkt mit anderen Programmen verbinden, technisch nicht und laut den Nutzungsbedingungen der Anbieter auch nicht erlaubt. Deshalb der kleine Umweg über Kopieren und Einfügen. Wer es ganz automatisch will, nimmt einen API-Schlüssel.</div>
       </div>
-      <div class="full">
+      <div id="modelBox">
+        <label class="f" for="model">Modell <small>(Vorschlag wählen oder eigenen Namen eintragen)</small></label>
+        <input type="text" id="model" list="modelList" autocomplete="off">
+        <datalist id="modelList"></datalist>
+      </div>
+      <div class="full apiOnly">
         <label class="f" for="apiKey">API-Schlüssel <small id="keyHint"></small></label>
         <input type="password" id="apiKey" placeholder="Schlüssel hier einfügen" autocomplete="off">
         <label class="row small" style="margin-top:8px"><input type="checkbox" id="rememberKey" checked> Auf diesem Computer merken (sonst nach dem Schließen des Browsers neu eingeben)</label>
       </div>
-      <div><label class="f" for="parallel">Gleichzeitige Anfragen</label>
+      <div class="apiOnly"><label class="f" for="parallel">Gleichzeitige Anfragen</label>
         <select id="parallel"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
-      <div><label class="f" for="maxSearches">Websuchen pro Anfrage (max.)</label>
+      <div class="apiOnly"><label class="f" for="maxSearches">Websuchen pro Anfrage (max.)</label>
         <select id="maxSearches"><option>5</option><option selected>8</option><option>12</option><option>20</option></select></div>
     </div>
     <div class="row" style="margin-top:16px">
@@ -302,7 +323,8 @@ dialog::backdrop{background:rgba(15,22,40,.45)}
   <div class="card">
     <h2>In drei Schritten zur Liste</h2>
     <ol>
-      <li><b>Einmalig:</b> Unter Einstellungen den API-Schlüssel eintragen (bei Claude: console.anthropic.com → API Keys) und „Verbindung testen“ klicken.</li>
+      <li><b>Einmalig:</b> Unter Einstellungen wählen, womit recherchiert wird. Am einfachsten: dein bestehendes Abo (Claude, ChatGPT, Gemini oder Perplexity), ohne Schlüssel. Ganz automatisch geht es mit einem API-Schlüssel von Claude, ChatGPT, Gemini oder OpenRouter.</li>
+      <li><b>Im Abo-Modus</b> erscheint für jeden Suchauftrag ein Fenster: „Auftrag kopieren und öffnen“ klicken, im AI-Tab einfügen (Strg+V) und absenden, die fertige Antwort mit dem Kopieren-Symbol kopieren, in Recruiter Pro einfügen und „Antwort übernehmen“. Pro Region ein Auftrag, danach ein Auftrag je fünf Organisationen.</li>
       <li><b>Suche:</b> Branche, Fachrichtung und Gebiet wählen, „Suche starten“. Das Fenster offen lassen, bis der Balken voll ist. Angehaltene Suchen lassen sich fortsetzen.</li>
       <li><b>Liste:</b> Ergebnisse prüfen, bei Bedarf eine Zeile anklicken und korrigieren, dann als Excel oder CSV herunterladen.</li>
     </ol>
@@ -330,7 +352,7 @@ dialog::backdrop{background:rgba(15,22,40,.45)}
   </div>
   <div class="card">
     <h2>Kosten</h2>
-    <p>Die App selbst kostet nichts. Abgerechnet wird nur die Nutzung beim AI-Anbieter, direkt über deinen Schlüssel. Während der Suche siehst du die verbrauchten Tokens, Websuchen und eine grobe Kostenschätzung. Tipp: Erst mit einem Bundesland testen.</p>
+    <p>Die App selbst kostet nichts. Im Abo-Modus entstehen keine Zusatzkosten, nur die Nutzungsgrenzen deines Abos gelten. Mit API-Schlüssel wird die Nutzung direkt beim Anbieter abgerechnet; Gemini bietet ein Gratis-Kontingent. Während der Suche siehst du die verbrauchten Tokens, Websuchen und eine grobe Kostenschätzung. Tipp: Erst mit einem Bundesland testen.</p>
   </div>
 </section>
 </main>
@@ -338,6 +360,23 @@ dialog::backdrop{background:rgba(15,22,40,.45)}
 
 <!-- Detaildialog -->
 <dialog id="detail"><div class="dlg" id="detailBody"></div></dialog>
+
+<!-- Abo-Modus: Auftrag kopieren, Antwort einfügen -->
+<dialog id="manual"><div class="dlg">
+  <div class="row" style="justify-content:space-between"><h2 id="mTitle"></h2><span class="badge b-blue" id="mCount"></span></div>
+  <p class="muted small" id="mSub" style="margin:0 0 12px"></p>
+  <div class="mstep"><span class="num">1</span><div><button class="btn primary" id="mCopy"></button> <span id="mCopied" class="small"></span>
+    <div class="small muted" style="margin-top:4px" id="mHint"></div></div></div>
+  <div class="mstep"><span class="num">2</span><div>Im AI-Tab einfügen (<b>Strg+V</b>) und absenden. Warten, bis die Antwort ganz fertig ist.</div></div>
+  <div class="mstep"><span class="num">3</span><div style="flex:1">Die ganze Antwort kopieren (Kopieren-Symbol unter der Antwort) und hier einfügen:
+    <textarea id="mAnswer" placeholder="Antwort hier einfügen (Strg+V)" style="margin-top:8px;min-height:120px"></textarea></div></div>
+  <div id="mErr" class="notice err hidden small"></div>
+  <details><summary class="small">Auftrag ansehen</summary><textarea id="mPrompt" readonly style="min-height:160px;font-size:12.5px"></textarea></details>
+  <div class="row" style="justify-content:space-between;margin-top:14px">
+    <button class="btn" id="mPause">Später weitermachen</button>
+    <div class="row"><button class="btn" id="mSkip">Diesen Auftrag überspringen</button><button class="btn primary" id="mOk">Antwort übernehmen</button></div>
+  </div>
+</div></dialog>
 
 <script>
 "use strict";
@@ -380,9 +419,20 @@ const COUNTRY_NAME = {DE:"Deutschland",AT:"Österreich",CH:"Schweiz"};
 const MODELS = {
   anthropic:[["claude-sonnet-5-5","Claude Sonnet 5.5 (empfohlen)"],["claude-opus-5-5","Claude Opus 5.5 (gründlichste Recherche)"],["claude-haiku-5-5","Claude Haiku 5.5 (günstig)"]],
   openai:[["gpt-5","GPT-5"],["gpt-5-mini","GPT-5 mini (günstig)"]],
+  gemini:[["gemini-2.5-pro","Gemini 2.5 Pro"],["gemini-2.5-flash","Gemini 2.5 Flash (günstig, großes Gratis-Kontingent)"]],
+  openrouter:[["anthropic/claude-sonnet-4.5","Claude Sonnet über OpenRouter"],["openai/gpt-5","GPT-5 über OpenRouter"],["google/gemini-2.5-pro","Gemini 2.5 Pro über OpenRouter"],["perplexity/sonar-pro","Perplexity Sonar Pro über OpenRouter"]],
+};
+const PROVIDER_NAME = {abo:"Abo", anthropic:"Claude", openai:"ChatGPT", gemini:"Gemini", openrouter:"OpenRouter"};
+const KEY_URL = {anthropic:["console.anthropic.com","https://console.anthropic.com/settings/keys"], openai:["platform.openai.com","https://platform.openai.com/api-keys"],
+  gemini:["aistudio.google.com","https://aistudio.google.com/apikey"], openrouter:["openrouter.ai","https://openrouter.ai/settings/keys"]};
+const ABO = {
+  claude:{name:"Claude", url:"https://claude.ai/new", hint:"Falls vorhanden, unten im Eingabefeld die Websuche einschalten."},
+  chatgpt:{name:"ChatGPT", url:"https://chatgpt.com/", hint:"ChatGPT sucht meist von selbst im Web; sonst über „+“ die Websuche wählen."},
+  gemini:{name:"Gemini", url:"https://gemini.google.com/app", hint:"Gemini nutzt die Google-Suche von selbst."},
+  perplexity:{name:"Perplexity", url:"https://www.perplexity.ai/", hint:"Perplexity sucht immer im Web."},
 };
 // Grobe Preise in USD pro Million Tokens (Ein/Aus) und pro Websuche. Nur Schätzung.
-const PRICE = {"claude-sonnet-5-5":[3,15],"claude-opus-5-5":[5,25],"claude-haiku-5-5":[1,5],"gpt-5":[1.25,10],"gpt-5-mini":[0.25,2]};
+const PRICE = {"claude-sonnet-5-5":[3,15],"claude-opus-5-5":[5,25],"claude-haiku-5-5":[1,5],"gpt-5":[1.25,10],"gpt-5-mini":[0.25,2],"gemini-2.5-pro":[1.25,10],"gemini-2.5-flash":[0.3,2.5]};
 const PRICE_SEARCH = 0.01;
 
 /* ================= Speicher ================= */
@@ -390,19 +440,25 @@ const LS = "recruiterpro.v1";
 const KEYSTORE = "recruiterpro.key";
 let db = load();
 function load(){
-  try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && d.searches) return d; }catch(e){}
-  return { settings:{provider:"anthropic",model:"claude-sonnet-5-5",parallel:3,maxSearches:8,lastPreset:"medizin"}, searches:[], current:null };
+  try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && d.searches){ d.settings.aboSite = d.settings.aboSite||"claude"; d.settings.models = d.settings.models||{}; return d; } }catch(e){}
+  return { settings:{provider:"abo",aboSite:"claude",model:"claude-sonnet-5-5",models:{},parallel:3,maxSearches:8,lastPreset:"medizin"}, searches:[], current:null };
 }
+// Schlüssel der ersten Version (nur Claude/ChatGPT, ein Feld) übernehmen
+(()=>{ const old = localStorage.getItem(KEYSTORE); if(old){ const p = db.settings.provider==="openai"?"openai":"anthropic"; if(!localStorage.getItem(KEYSTORE+"."+p)) localStorage.setItem(KEYSTORE+"."+p, old); localStorage.removeItem(KEYSTORE); } })();
+const isAbo = () => db.settings.provider==="abo";
+const needsKey = () => !isAbo() && !getKey();
+function engineLabel(){ return isAbo()? "Abo: "+ABO[db.settings.aboSite].name : PROVIDER_NAME[db.settings.provider]+" · "+db.settings.model; }
 let saveTimer=null;
 function save(now){
   clearTimeout(saveTimer);
   const doit=()=>{ try{ localStorage.setItem(LS, JSON.stringify(db)); }catch(e){ toastErr("Speichern im Browser fehlgeschlagen: "+e.message); } };
   if(now) doit(); else saveTimer=setTimeout(doit,400);
 }
-function getKey(){ return sessionStorage.getItem(KEYSTORE) || localStorage.getItem(KEYSTORE) || ""; }
-function setKey(k, remember){
-  localStorage.removeItem(KEYSTORE); sessionStorage.removeItem(KEYSTORE);
-  if(k) (remember?localStorage:sessionStorage).setItem(KEYSTORE,k);
+function getKey(p){ const k = KEYSTORE+"."+(p||db.settings.provider); return sessionStorage.getItem(k) || localStorage.getItem(k) || ""; }
+function setKey(v, remember, p){
+  const k = KEYSTORE+"."+(p||db.settings.provider);
+  localStorage.removeItem(k); sessionStorage.removeItem(k);
+  if(v) (remember?localStorage:sessionStorage).setItem(k,v);
 }
 
 /* ================= Helfer ================= */
@@ -464,7 +520,10 @@ function selectedRegions(){
 }
 function updateEstimate(){
   const n = selectedRegions().length, d = +$("#depth").value;
-  $("#estimate").textContent = n ? `${n} Region${n>1?"en":""} × ${d} ${d>1?"Durchgänge":"Durchgang"}, danach Kontaktsuche je Organisation.` : "Bitte mindestens eine Region wählen.";
+  if(!n){ $("#estimate").textContent = "Bitte mindestens eine Region wählen."; return; }
+  $("#estimate").textContent = isAbo()
+    ? `Abo-Modus (${ABO[db.settings.aboSite].name}): ${n*d} Auftr${n*d>1?"äge":"ag"} für die Organisationen, danach ein Auftrag je 5 gefundene Organisationen. Tipp: erst mit einem Bundesland und „Schnell“ beginnen.`
+    : `${n} Region${n>1?"en":""} × ${d} ${d>1?"Durchgänge":"Durchgang"}, danach Kontaktsuche je Organisation. Läuft automatisch mit ${PROVIDER_NAME[db.settings.provider]}.`;
 }
 $("#preset").onchange = ()=>{ db.settings.lastPreset=$("#preset").value; save(); applyPreset(); };
 $("#country").onchange = fillRegions;
@@ -480,7 +539,7 @@ $("#startBtn").onclick = ()=>{
   $("#spec").style.borderColor="";
   const regions = selectedRegions();
   if(!regions.length) return;
-  if(!getKey()){ show("einstellungen"); $("#apiKey").focus(); $("#testResult").innerHTML='<span class="badge b-warn">Bitte zuerst den Schlüssel eintragen</span>'; return; }
+  if(needsKey()){ show("einstellungen"); $("#apiKey").focus(); $("#testResult").innerHTML='<span class="badge b-warn">Bitte zuerst den Schlüssel eintragen oder „Mein bestehendes Abo“ wählen</span>'; return; }
   const c = $("#country").value;
   const country = c==="XX" ? ($("#countryOther").value.trim()||"unbekanntes Land") : COUNTRY_NAME[c];
   const presetKey = $("#preset").value;
@@ -490,7 +549,7 @@ $("#startBtn").onclick = ()=>{
     profile:{ orgType:$("#orgType").value.trim()||"Organisationen", deptTerm:$("#deptTerm").value.trim()||"Abteilung",
       roleLead:$("#roleLead").value.trim(), roleAssist:$("#roleAssist").value.trim(), roleHr:$("#roleHr").value.trim(), sources:$("#sources").value.trim() },
     depth:+$("#depth").value,
-    tasks: [], orgs: [], log: [], usage:{inTok:0,outTok:0,searches:0,calls:0}, model:db.settings.model, state:"running",
+    tasks: [], orgs: [], log: [], usage:{inTok:0,outTok:0,searches:0,calls:0,usd:0}, model: isAbo()? "abo:"+db.settings.aboSite : db.settings.model, state:"running",
   };
   for(let pass=1; pass<=s.depth; pass++) for(const r of regions) s.tasks.push({id:uid(), kind:"find", region:r, pass, status:"open"});
   db.searches.unshift(s); db.current = s.id; save(true);
@@ -499,29 +558,43 @@ $("#startBtn").onclick = ()=>{
 
 /* ================= Einstellungen ================= */
 function fillModels(){
-  const p = $("#provider").value;
-  $("#model").innerHTML = MODELS[p].map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("");
-  if(MODELS[p].some(m=>m[0]===db.settings.model)) $("#model").value = db.settings.model;
-  $("#keyHint").innerHTML = p==="anthropic"
-    ? '(erhältst du unter <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>)'
-    : '(erhältst du unter <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a>)';
+  const p = $("#provider").value, abo = p==="abo";
+  $("#aboFields").classList.toggle("hidden", !abo);
+  $("#modelBox").classList.toggle("hidden", abo);
+  $$(".apiOnly").forEach(el=>el.classList.toggle("hidden", abo));
+  $("#testKey").textContent = abo? "Abo-Seite öffnen" : "Verbindung testen";
+  $("#testResult").innerHTML = "";
+  if(abo) return;
+  $("#modelList").innerHTML = MODELS[p].map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("");
+  $("#model").value = db.settings.models[p] || (p===db.settings.provider && db.settings.model) || MODELS[p][0][0];
+  $("#keyHint").innerHTML = `(erhältst du unter <a href="${KEY_URL[p][1]}" target="_blank" rel="noopener">${KEY_URL[p][0]}</a>)`;
+  $("#apiKey").value = getKey(p);
+  $("#rememberKey").checked = !sessionStorage.getItem(KEYSTORE+"."+p);
 }
 function fillSettings(){
-  $("#provider").value = db.settings.provider; fillModels();
-  $("#apiKey").value = getKey();
-  $("#rememberKey").checked = !sessionStorage.getItem(KEYSTORE);
+  $("#provider").value = db.settings.provider; $("#aboSite").value = db.settings.aboSite;
   $("#parallel").value = String(db.settings.parallel); $("#maxSearches").value = String(db.settings.maxSearches);
+  fillModels();
 }
 $("#provider").onchange = fillModels;
 function readSettings(){
-  db.settings.provider=$("#provider").value; db.settings.model=$("#model").value;
-  db.settings.parallel=+$("#parallel").value; db.settings.maxSearches=+$("#maxSearches").value;
-  setKey($("#apiKey").value.trim(), $("#rememberKey").checked);
-  save(true); updateEngineState();
+  const p = $("#provider").value;
+  db.settings.provider=p; db.settings.aboSite=$("#aboSite").value;
+  if(p!=="abo"){
+    db.settings.model = $("#model").value.trim() || MODELS[p][0][0]; db.settings.models[p] = db.settings.model;
+    db.settings.parallel=+$("#parallel").value; db.settings.maxSearches=+$("#maxSearches").value;
+    setKey($("#apiKey").value.trim(), $("#rememberKey").checked, p);
+  }
+  save(true); updateEngineState(); updateEstimate();
 }
 $("#saveSettings").onclick = ()=>{ readSettings(); $("#testResult").innerHTML='<span class="badge b-ok">Gespeichert</span>'; };
 $("#testKey").onclick = async ()=>{
   readSettings();
+  if(isAbo()){
+    window.open(ABO[db.settings.aboSite].url, "recruiterpro-ai");
+    $("#testResult").innerHTML = `<span class="badge b-ok">${esc(ABO[db.settings.aboSite].name)} geöffnet</span> <span class="muted">Bist du dort angemeldet, ist alles bereit.</span>`;
+    return;
+  }
   $("#testResult").innerHTML='<span class="badge b-blue">Teste …</span>';
   try{
     const r = await callAI("Antworte nur mit dem Wort OK.", {search:false, maxTokens:20});
@@ -529,18 +602,40 @@ $("#testKey").onclick = async ()=>{
   }catch(e){ $("#testResult").innerHTML = '<span class="badge b-err">'+esc(e.message)+'</span>'; }
 };
 $("#wipeBtn").onclick = ()=>{ if(confirm("Wirklich alle gespeicherten Suchen löschen? Das lässt sich nicht rückgängig machen.")){ stopAll(); db.searches=[]; db.current=null; save(true); renderHistory(); } };
-$("#wipeKeyBtn").onclick = ()=>{ setKey("",true); $("#apiKey").value=""; updateEngineState(); };
+$("#wipeKeyBtn").onclick = ()=>{ for(const p of Object.keys(KEY_URL)) setKey("",true,p); $("#apiKey").value=""; updateEngineState(); };
 function updateEngineState(){
-  const ok = !!getKey();
-  $("#engineState").innerHTML = `<span class="dot" style="background:${ok?"#3ccf8e":"#f0b429"}"></span>${ok? esc(db.settings.model) : "Kein AI-Schlüssel"}`;
+  const ok = !needsKey();
+  $("#engineState").innerHTML = `<span class="dot" style="background:${ok?"#3ccf8e":"#f0b429"}"></span>${ok? esc(engineLabel()) : "Kein AI-Schlüssel"}`;
   $("#keyNotice").classList.toggle("hidden", ok);
 }
 
 /* ================= AI-Anbindung ================= */
 let webFetchOk = true;
-async function callAI(prompt, {search=true, maxTokens=6000, system="", signal}={}){
-  const key = getKey(); if(!key) throw new Error("Kein API-Schlüssel eingetragen");
+async function callAI(prompt, {search=true, maxTokens=6000, system="", signal, meta}={}){
   const {provider, model, maxSearches} = db.settings;
+  if(provider==="abo") return manualAsk(prompt, system, meta||{}, signal);
+  const key = getKey(); if(!key) throw new Error("Kein API-Schlüssel eingetragen");
+  if(provider==="gemini"){
+    const body = {contents:[{role:"user", parts:[{text:prompt}]}]};
+    if(system) body.systemInstruction = {parts:[{text:system}]};
+    if(search) body.tools = [{google_search:{}}];
+    const v = await httpJSON(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {"content-type":"application/json","x-goog-api-key":key}, body, signal);
+    const c = (v.candidates||[])[0]||{};
+    const text = (c.content?.parts||[]).filter(p=>p.text && !p.thought).map(p=>p.text).join("");
+    if(!text && c.finishReason && c.finishReason!=="STOP") throw new Error("Gemini hat die Antwort abgebrochen ("+c.finishReason+")");
+    const um = v.usageMetadata||{};
+    return {text, usage:{inTok:um.promptTokenCount||0, outTok:(um.candidatesTokenCount||0)+(um.thoughtsTokenCount||0), searches:(c.groundingMetadata?.webSearchQueries||[]).length}};
+  }
+  if(provider==="openrouter"){
+    const body = {model, max_tokens:maxTokens, usage:{include:true},
+      messages:[...(system? [{role:"system", content:system}]:[]), {role:"user", content:prompt}]};
+    if(search) body.plugins = [{id:"web", max_results:Math.min(10,maxSearches)}];
+    const v = await httpJSON("https://openrouter.ai/api/v1/chat/completions", {"content-type":"application/json","authorization":"Bearer "+key}, body, signal);
+    const m = v.choices?.[0]?.message || {};
+    const text = typeof m.content==="string"? m.content : (m.content||[]).map(x=>x.text||"").join("");
+    return {text, usage:{inTok:v.usage?.prompt_tokens||0, outTok:v.usage?.completion_tokens||0, searches:search?1:0, usd:+v.usage?.cost||0}};
+  }
   if(provider==="anthropic"){
     const tools = [];
     if(search){
@@ -595,8 +690,9 @@ async function httpJSON(url, headers, body, signal){
     let msg = res.statusText;
     try{ const j = await res.json(); msg = j.error?.message || j.message || msg; }catch(e){}
     if(retry && attempt<5){ const ra = +res.headers.get("retry-after"); await sleep((ra? ra*1000 : 4000*2**attempt) + Math.random()*1000); continue; }
-    const err = new Error(res.status===401? "Schlüssel ungültig (401)" : res.status===403? "Zugriff verweigert (403): "+msg : res.status===400? "Anfrage abgelehnt: "+msg : `Fehler ${res.status}: ${msg}`);
-    err.status = res.status; throw err;
+    const badKey = res.status===401 || (res.status===400 && /api key|api_key/i.test(msg));
+    const err = new Error(badKey? `Schlüssel ungültig (${res.status})` : res.status===402? "Guthaben aufgebraucht (402): "+msg : res.status===403? "Zugriff verweigert (403): "+msg : res.status===400? "Anfrage abgelehnt: "+msg : res.status===404? "Modell nicht gefunden (404): "+msg : `Fehler ${res.status}: ${msg}`);
+    err.status = badKey? 401 : res.status; throw err;
   }
 }
 function extractJSON(text){
@@ -606,6 +702,51 @@ function extractJSON(text){
   if(first>=0) cands.push(text.slice(first, Math.max(text.lastIndexOf("}"), text.lastIndexOf("]"))+1));
   for(const c of cands){ try{ return JSON.parse(c); }catch(e){} }
   throw new Error("Antwort der AI war nicht lesbar");
+}
+
+/* ---- Abo-Modus: Auftrag kopieren, im eigenen AI-Abo ausführen, Antwort einfügen ---- */
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch(_){}
+    ta.remove(); return ok;
+  }
+}
+function manualAsk(prompt, system, meta, signal){
+  const site = ABO[db.settings.aboSite] || ABO.claude;
+  const full = (system? system+"\n\n" : "") + prompt + "\n\nWichtig: Recherchiere mit Websuche im Internet. Beende deine Antwort mit genau einem ```json-Codeblock im obigen Format.";
+  const dlg = $("#manual");
+  $("#mTitle").textContent = meta.title || "Suchauftrag";
+  $("#mSub").textContent = meta.sub || "";
+  $("#mCount").textContent = meta.count || "";
+  $("#mCopy").textContent = `Auftrag kopieren und ${site.name} öffnen`;
+  $("#mHint").textContent = site.hint;
+  $("#mCopied").textContent = ""; $("#mAnswer").value = ""; $("#mPrompt").value = full; $("#mErr").classList.add("hidden");
+  return new Promise((resolve, reject)=>{
+    const done = (fn,v)=>{ signal?.removeEventListener("abort", onAbort); if(dlg.open) dlg.close(); fn(v); };
+    const onAbort = ()=>done(reject, new DOMException("abort","AbortError"));
+    if(signal){ if(signal.aborted) return onAbort(); signal.addEventListener("abort", onAbort); }
+    $("#mCopy").onclick = async ()=>{
+      const ok = await copyText(full);
+      window.open(site.url, "recruiterpro-ai");
+      $("#mCopied").innerHTML = ok? '<span class="badge b-ok">✓ kopiert</span> Jetzt im neuen Tab einfügen.' : '<span class="badge b-warn">Kopieren ging nicht</span> Bitte unten „Auftrag ansehen“ öffnen und von Hand kopieren.';
+    };
+    $("#mOk").onclick = ()=>{
+      const t = $("#mAnswer").value.trim();
+      let ok = false; try{ extractJSON(t); ok = true; }catch(e){}
+      if(!ok){
+        $("#mErr").textContent = t? "In dieser Antwort steht kein lesbares Ergebnis. Bitte die ganze Antwort kopieren, inklusive des Blocks mit den geschweiften Klammern am Ende. Ist die AI noch nicht fertig, kurz warten." : "Bitte zuerst die Antwort der AI hier einfügen.";
+        $("#mErr").classList.remove("hidden"); return;
+      }
+      done(resolve, {text:t, usage:{inTok:0,outTok:0,searches:0}});
+    };
+    $("#mSkip").onclick = ()=>done(reject, new Error("übersprungen"));
+    $("#mPause").onclick = ()=>{ const s=current(); if(s && runners[s.id]) runners[s.id].abort.abort(); else onAbort(); };
+    dlg.oncancel = e=>{ e.preventDefault(); $("#mPause").onclick(); };
+    if(!dlg.open) dlg.showModal();
+    setTimeout(()=>$("#mCopy").focus(), 50);
+  });
 }
 
 /* ================= Prompts ================= */
@@ -650,6 +791,34 @@ Antworte am Ende mit diesem JSON:
  "hinweis":"kurz, z. B. was nicht auffindbar war"}
 \`\`\``;
 }
+function contactBatchPrompt(s, list){
+  const p = s.profile;
+  return `Recherchiere für jede der folgenden ${list.length} Organisationen (${s.country}) die aktuellen Ansprechpartner:
+${list.map((o,i)=>`${i+1}. ${o.name}, ${o.ort} (${o.region}); Website: ${o.website||"unbekannt"}; Abteilung: ${o.abteilung||s.spec}${o.abteilung_url? " ("+o.abteilung_url+")":""}`).join("\n")}
+
+Je Organisation:
+- "leitung": ${p.roleLead} (Name mit Titel, E-Mail, Telefon)
+- "sekretariat": ${p.roleAssist} (Name falls angegeben, E-Mail, Telefon)
+- "personal": ${p.roleHr} (Name der zuständigen Person, E-Mail, Telefon). Das ist besonders wichtig.
+- "stellen": aktuelle Stellenanzeigen für ${s.spec}, falls vorhanden.
+
+Regeln:
+- Nutze vorrangig die Website der Organisation: Abteilungsseite, Team, Kontakt, Karriere/Jobs, Impressum.
+- Übernimm eine E-Mail-Adresse nur, wenn sie wörtlich auf einer Seite steht. Bilde NIEMALS Adressen nach Mustern wie vorname.nachname@domain.
+- Verschleierte Schreibweisen wie name[at]klinik.de schreibst du normal und zitierst die Originalschreibweise.
+- Gib zu jeder E-Mail die URL der Seite ("quelle") und ein kurzes wörtliches Zitat ("zitat") an, in dem die Adresse steht.
+- Wenn du etwas nicht findest: null.
+
+Antworte am Ende mit diesem JSON (ein Eintrag je Organisation, "nr" wie oben):
+\`\`\`json
+{"ergebnisse":[{"nr":1,
+ "leitung":{"name":null,"funktion":null,"email":null,"telefon":null,"quelle":null,"zitat":null},
+ "sekretariat":{"name":null,"funktion":null,"email":null,"telefon":null,"quelle":null,"zitat":null},
+ "personal":{"name":null,"funktion":null,"email":null,"telefon":null,"quelle":null,"zitat":null},
+ "stellen":[{"titel":"","url":""}],
+ "hinweis":"kurz"}]}
+\`\`\``;
+}
 
 /* ================= Prüfung der Kontakte ================= */
 function deobfuscate(q){
@@ -688,7 +857,8 @@ async function run(s){
   // unterbrochene Aufgaben wieder öffnen
   s.tasks.forEach(t=>{ if(t.status==="doing") t.status="open"; });
   s.orgs.forEach(o=>{ if(o.status==="doing") o.status="open"; });
-  const par = db.settings.parallel;
+  const abo = isAbo();
+  const par = abo? 1 : db.settings.parallel;
   try{
     // Phase 1: Organisationen finden (Durchgang für Durchgang, damit spätere Durchgänge die Treffer kennen)
     const passes = [...new Set(s.tasks.map(t=>t.pass))].sort((a,b)=>a-b);
@@ -696,9 +866,13 @@ async function run(s){
       const todo = s.tasks.filter(t=>t.pass===pass && t.status==="open");
       await pool(todo, par, t=>doFind(s,t,ac.signal), ac.signal);
     }
-    // Phase 2: Kontakte je Organisation
+    // Phase 2: Kontakte je Organisation (im Abo-Modus fünf Organisationen pro Auftrag)
     const todo = s.orgs.filter(o=>o.status==="open");
-    await pool(todo, par, o=>doContacts(s,o,ac.signal), ac.signal);
+    if(abo){
+      const chunks = []; for(let i=0;i<todo.length;i+=5) chunks.push(todo.slice(i,i+5));
+      let k=0;
+      await pool(chunks, 1, ch=>doContactsBatch(s, ch, ac.signal, `Auftrag ${++k} von ${chunks.length}`), ac.signal);
+    } else await pool(todo, par, o=>doContacts(s,o,ac.signal), ac.signal);
     const failed = s.tasks.filter(t=>t.status==="error").length + s.orgs.filter(o=>o.status==="error").length;
     s.state = failed? "partial":"done";
     logLine(s, failed? `Fertig, ${failed} Schritte mit Fehler (mit „Fortsetzen“ erneut versuchen)` : "Fertig");
@@ -718,20 +892,22 @@ async function pool(items, n, fn, signal){
       if(signal.aborted) throw new DOMException("abort","AbortError");
       const it = items[i++];
       try{ await fn(it); }
-      catch(e){ if(e.name==="AbortError" || e.status===401 || e.status===403){ fatal=e; } }
+      catch(e){ if(e.name==="AbortError" || e.status===401 || e.status===402 || e.status===403){ fatal=e; } }
     }
   };
   await Promise.all(Array.from({length:Math.min(n,items.length)}, worker));
   if(fatal) throw fatal;
   if(signal.aborted) throw new DOMException("abort","AbortError");
 }
-function addUsage(s,u){ s.usage.inTok+=u.inTok; s.usage.outTok+=u.outTok; s.usage.searches+=u.searches; s.usage.calls++; }
+function addUsage(s,u){ s.usage.inTok+=u.inTok; s.usage.outTok+=u.outTok; s.usage.searches+=u.searches; s.usage.usd=(s.usage.usd||0)+(u.usd||0); s.usage.calls++; }
 
 async function doFind(s,t,signal){
   t.status="doing"; renderProgress(s);
   logLine(s, `Suche Organisationen: ${t.region} (Durchgang ${t.pass})`);
   try{
-    const r = await callAI(findPrompt(s,t), {system:SYSTEM, signal, maxTokens:8000});
+    const open = s.tasks.filter(x=>x.status==="done"||x.status==="error").length;
+    const r = await callAI(findPrompt(s,t), {system:SYSTEM, signal, maxTokens:8000,
+      meta:{title:`Organisationen finden: ${t.region}`, sub:`${s.spec} · ${s.country} · Durchgang ${t.pass}`, count:`Auftrag ${open+1} von ${s.tasks.length}`}});
     addUsage(s,r.usage);
     const j = extractJSON(r.text);
     const list = Array.isArray(j)? j : (j.organisationen||[]);
@@ -758,31 +934,52 @@ async function doContacts(s,o,signal){
   try{
     const r = await callAI(contactPrompt(s,o), {system:SYSTEM, signal, maxTokens:6000});
     addUsage(s,r.usage);
-    const j = extractJSON(r.text);
-    for(const k of ["leitung","sekretariat","personal"]){
-      if(o[k] && o[k].manual) continue;
-      o[k] = checkContact(j[k], o.website);
-    }
-    o.stellen = (Array.isArray(j.stellen)? j.stellen:[]).filter(x=>x && x.url).map(x=>({titel:clean(x.titel)||"Stellenanzeige", url:safeUrl(x.url)})).filter(x=>x.url);
-    o.hinweis = clean(j.hinweis);
-    o.checked = Date.now(); o.status="done"; o.error="";
+    applyContacts(o, extractJSON(r.text));
   }catch(e){
     if(e.name==="AbortError"){ o.status="open"; throw e; }
     o.status="error"; o.error=e.message; logLine(s, `${o.name}: ${e.message}`); throw e;
+  }finally{ save(); renderResultLight(s); }
+}
+function applyContacts(o, j){
+  for(const k of ["leitung","sekretariat","personal"]){
+    if(o[k] && o[k].manual) continue;
+    o[k] = checkContact(j[k], o.website);
+  }
+  o.stellen = (Array.isArray(j.stellen)? j.stellen:[]).filter(x=>x && x.url).map(x=>({titel:clean(x.titel)||"Stellenanzeige", url:safeUrl(x.url)})).filter(x=>x.url);
+  o.hinweis = clean(j.hinweis);
+  o.checked = Date.now(); o.status="done"; o.error="";
+}
+async function doContactsBatch(s, list, signal, count){
+  list.forEach(o=>o.status="doing"); renderResultLight(s);
+  try{
+    const r = await callAI(contactBatchPrompt(s,list), {system:SYSTEM, signal, maxTokens:12000,
+      meta:{title:"Ansprechpartner finden", sub:list.map(o=>o.name).join(" · "), count}});
+    addUsage(s,r.usage);
+    const j = extractJSON(r.text);
+    const res = Array.isArray(j)? j : (j.ergebnisse||[]);
+    list.forEach((o,i)=>{
+      const hit = res.find(x=>+x?.nr===i+1) || (res.length===list.length? res[i] : null);
+      if(hit) applyContacts(o, hit);
+      else { o.status="error"; o.error="Nicht in der Antwort enthalten"; }
+    });
+    logLine(s, `Ansprechpartner übernommen: ${list.filter(o=>o.status==="done").length} von ${list.length}`);
+  }catch(e){
+    if(e.name==="AbortError"){ list.forEach(o=>{ if(o.status==="doing") o.status="open"; }); throw e; }
+    list.forEach(o=>{ if(o.status==="doing"){ o.status="error"; o.error=e.message; } }); logLine(s, `Ansprechpartner: ${e.message}`); throw e;
   }finally{ save(); renderResultLight(s); }
 }
 
 $("#pauseBtn").onclick = ()=>{ const s=current(); if(s && runners[s.id]) runners[s.id].abort.abort(); };
 $("#resumeBtn").onclick = ()=>{
   const s=current(); if(!s) return;
-  if(!getKey()){ show("einstellungen"); return; }
+  if(needsKey()){ show("einstellungen"); return; }
   s.tasks.forEach(t=>{ if(t.status==="error") t.status="open"; });
   s.orgs.forEach(o=>{ if(o.status==="error") o.status="open"; });
   run(s);
 };
 $("#moreBtn").onclick = ()=>{
   const s=current(); if(!s || runners[s.id]) return;
-  if(!getKey()){ show("einstellungen"); return; }
+  if(needsKey()){ show("einstellungen"); return; }
   const regions=[...new Set(s.tasks.map(t=>t.region))];
   const pass = Math.max(0,...s.tasks.map(t=>t.pass))+1;
   regions.forEach(r=>s.tasks.push({id:uid(),kind:"find",region:r,pass,status:"open"}));
@@ -793,6 +990,7 @@ $("#logToggle").onclick = ()=>{ $("#log").classList.toggle("hidden"); $("#logTog
 
 /* ================= Ergebnisanzeige ================= */
 function cost(s){
+  if(s.usage.usd) return s.usage.usd;
   const p = PRICE[s.model]; if(!p) return null;
   return s.usage.inTok/1e6*p[0] + s.usage.outTok/1e6*p[1] + s.usage.searches*PRICE_SEARCH;
 }
@@ -813,6 +1011,7 @@ function renderProgress(s){
   $("#resumeBtn").classList.toggle("hidden", running || s.state==="done");
   $("#moreBtn").classList.toggle("hidden", running);
   const c = cost(s);
+  if(String(s.model).startsWith("abo:")){ $("#usageText").textContent = `${s.usage.calls} Aufträge über dein ${ABO[s.model.slice(4)]?.name||""}-Abo · keine Zusatzkosten`; return; }
   $("#usageText").textContent = `${s.usage.calls} AI-Anfragen · ${s.usage.searches} Websuchen · ${Math.round((s.usage.inTok+s.usage.outTok)/1000).toLocaleString("de-DE")} Tsd. Tokens${c!=null? " · ca. "+c.toLocaleString("de-DE",{style:"currency",currency:"USD"})+" (Schätzung)":""}`;
 }
 function renderLog(s){ const el=$("#log"); el.innerHTML = s.log.slice(-80).map(esc).join("<br>"); el.scrollTop = el.scrollHeight; }

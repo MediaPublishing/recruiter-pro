@@ -37,6 +37,22 @@ function contact(name, dom) {
     stellen: [], hinweis: "" };
 }
 
+function answer(prompt) {
+  if (prompt.startsWith("Antworte nur")) return null;
+  if (prompt.includes("Aufgabe: Finde")) {
+    const region = Object.keys(ORGS).find(r => prompt.includes(r));
+    const pass2 = prompt.includes("Bereits gefunden");
+    return { organisationen: pass2 ? (PASS2[region] || []) : ORGS[region], vermutlich_vollstaendig: true, hinweis: "Test" };
+  }
+  if (prompt.includes('"ergebnisse"')) {
+    const lines = [...prompt.matchAll(/^(\d+)\. (.*?), .*?Website: (\S+?);/gm)];
+    return { ergebnisse: lines.map(m => ({ nr: +m[1], ...contact(m[2], m[3].replace(/\/$/, "")) })) };
+  }
+  const name = prompt.match(/^Organisation: (.*?),/m)[1];
+  const site = prompt.match(/Website: (\S+)/)[1].replace(/\/$/, "");
+  return contact(name, site);
+}
+
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
@@ -49,17 +65,7 @@ function contact(name, dom) {
     const req = JSON.parse(route.request().postData());
     const prompt = req.messages[0].content;
     calls.push({ headers: route.request().headers(), tools: (req.tools || []).map(t => t.type) });
-    let json;
-    if (prompt.startsWith("Antworte nur")) json = null;
-    else if (prompt.startsWith("Aufgabe:")) {
-      const region = Object.keys(ORGS).find(r => prompt.includes(r));
-      const pass2 = prompt.includes("Bereits gefunden");
-      json = { organisationen: pass2 ? (PASS2[region] || []) : ORGS[region], vermutlich_vollstaendig: true, hinweis: "Test" };
-    } else {
-      const name = prompt.match(/^Organisation: (.*?),/)[1];
-      const site = prompt.match(/Website: (\S+)/)[1].replace(/\/$/, "");
-      json = contact(name, site);
-    }
+    const json = answer(prompt);
     await new Promise(r => setTimeout(r, 150));
     const text = json ? "Recherche erledigt.\n```json\n" + JSON.stringify(json) + "\n```" : "OK";
     await route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" },
@@ -71,6 +77,8 @@ function contact(name, dom) {
 
   // Einstellungen: Schlüssel + Test
   await page.click('[data-view="einstellungen"]');
+  await page.screenshot({ path: path.join(out, "2a-einstellungen-abo.png") });
+  await page.selectOption("#provider", "anthropic");
   await page.fill("#apiKey", "sk-ant-test");
   await page.click("#testKey");
   await page.waitForSelector("#testResult .b-ok");
@@ -113,6 +121,46 @@ function contact(name, dom) {
   await page.setViewportSize({ width: 820, height: 1000 });
   await page.click('[data-view="ergebnis"]');
   await page.screenshot({ path: path.join(out, "7-schmal.png") });
+  // Abo-Modus: Auftrag kopieren, Antwort einfügen
+  await ctx.route(/^https:\/\/(claude\.ai|chatgpt\.com|gemini\.google\.com|www\.perplexity\.ai)\//, r => r.fulfill({ status: 200, contentType: "text/html", body: "<h1>AI-Abo (Test)</h1>" }));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.click('[data-view="einstellungen"]');
+  await page.selectOption("#provider", "abo");
+  await page.selectOption("#aboSite", "chatgpt");
+  await page.click("#saveSettings");
+  await page.click('[data-view="suche"]');
+  await page.fill("#spec", "Gefäßchirurgie");
+  await page.click("#noRegions");
+  await page.check('#regions input[value="Bayern"]');
+  await page.selectOption("#depth", "1");
+  console.log("Abo-Hinweis:", await page.textContent("#estimate"));
+  const before = calls.length;
+  await page.click("#startBtn");
+  let rounds = 0;
+  while (true) {
+    const st = await Promise.race([
+      page.waitForSelector("#manual[open]", { timeout: 20000 }).then(() => "dialog"),
+      page.waitForFunction(() => document.querySelector("#runText").textContent.includes("abgeschlossen"), null, { timeout: 20000 }).then(() => "fertig"),
+    ]);
+    if (st === "fertig") break;
+    const prompt = await page.inputValue("#mPrompt");
+    const [popup] = await Promise.all([ctx.waitForEvent("page"), page.click("#mCopy")]);
+    if (rounds === 0) {
+      await page.fill("#mAnswer", "Ich habe leider nichts gefunden.");
+      await page.click("#mOk");
+      console.log("Fehlerhinweis bei unlesbarer Antwort:", await page.isVisible("#mErr"));
+      await page.screenshot({ path: path.join(out, "8-abo-dialog.png") });
+    }
+    await page.fill("#mAnswer", "Hier das Ergebnis:\n```json\n" + JSON.stringify(answer(prompt)) + "\n```");
+    await page.click("#mOk");
+    await popup.close().catch(() => {});
+    await page.waitForTimeout(300);
+    rounds++;
+    if (rounds > 10) throw new Error("zu viele Runden");
+  }
+  await page.screenshot({ path: path.join(out, "9-abo-ergebnis.png") });
+  console.log("Abo-Runden:", rounds, "| API-Aufrufe im Abo-Modus:", calls.length - before, "| Status:", await page.textContent("#runText"), "|", await page.textContent("#usageText"));
+  console.log("Zeilen Abo:", await page.$$eval("#tbody tr", r => r.length), "| belegt:", await page.$$eval("#tbody .b-ok", b => b.length));
   console.log("JS-Fehler:", errors.length ? errors : "keine");
   await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });

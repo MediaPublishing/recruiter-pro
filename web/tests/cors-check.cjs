@@ -8,7 +8,7 @@ const { chromium } = require(process.argv[2]);
   const p = await b.newPage();
   await p.goto("file://" + path.resolve(__dirname, "..", "Recruiter-Pro.html"));
   await p.click('[data-view="einstellungen"]');
-  for (const prov of ["anthropic", "openai"]) {
+  for (const prov of ["anthropic", "openai", "gemini", "openrouter"]) {
     await p.selectOption("#provider", prov);
     await p.fill("#apiKey", "ungueltiger-test-schluessel");
     await p.click("#testKey");

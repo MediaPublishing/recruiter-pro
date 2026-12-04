@@ -18,7 +18,7 @@ Dazu: Datenbank, Datenschutz (Löschfristen, Sperrliste, Auskunft, Protokoll), k
 
 ## Browser-Version (Windows, ohne Installation)
 
-[Recruiter-Pro.html herunterladen](https://github.com/MediaPublishing/recruiter-pro/releases/latest/download/Recruiter-Pro.html) (Quelle: `web/Recruiter-Pro.html`) ist eine eigenständige Fassung für alle, die nichts installieren wollen: Datei doppelklicken, sie öffnet sich in Edge oder Chrome. Einmal unter Einstellungen den Claude- oder ChatGPT-Schlüssel eintragen, dann Fachrichtung und Gebiet wählen und „Suche starten“. Ergebnis: Liste mit Organisation, Ort, Region, Abteilung, Leitung, Sekretariat und Personalabteilung samt E-Mail, Prüfstatus und Quelle, exportierbar als Excel und CSV. Alle Daten bleiben im Browser, nichts wird automatisch versendet.
+[Recruiter-Pro.html herunterladen](https://github.com/MediaPublishing/recruiter-pro/releases/latest/download/Recruiter-Pro.html) (Quelle: `web/Recruiter-Pro.html`) ist eine eigenständige Fassung für alle, die nichts installieren wollen: Datei doppelklicken, sie öffnet sich in Edge oder Chrome. Voreingestellt ist der Abo-Modus: Die App kopiert jeden Suchauftrag und öffnet das eigene Claude-, ChatGPT-, Gemini- oder Perplexity-Abo im zweiten Tab, die Antwort wird zurückkopiert. Ganz automatisch geht es mit einem API-Schlüssel von Claude, ChatGPT, Gemini oder OpenRouter. Dann Fachrichtung und Gebiet wählen und „Suche starten“. Ergebnis: Liste mit Organisation, Ort, Region, Abteilung, Leitung, Sekretariat und Personalabteilung samt E-Mail, Prüfstatus und Quelle, exportierbar als Excel und CSV. Alle Daten bleiben im Browser, nichts wird automatisch versendet.
 
 Schritt-für-Schritt-Testanleitung, auch zum Weitergeben an einen AI-Agenten: [web/TESTEN.md](web/TESTEN.md).
 
