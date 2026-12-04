@@ -20,6 +20,8 @@ Dazu: Datenbank, Datenschutz (Löschfristen, Sperrliste, Auskunft, Protokoll), k
 
 `web/Recruiter-Pro.html` ist eine eigenständige Fassung für alle, die nichts installieren wollen: Datei doppelklicken, sie öffnet sich in Edge oder Chrome. Einmal unter Einstellungen den Claude- oder ChatGPT-Schlüssel eintragen, dann Fachrichtung und Gebiet wählen und „Suche starten“. Ergebnis: Liste mit Organisation, Ort, Region, Abteilung, Leitung, Sekretariat und Personalabteilung samt E-Mail, Prüfstatus und Quelle, exportierbar als Excel und CSV. Alle Daten bleiben im Browser, nichts wird automatisch versendet.
 
+Schritt-für-Schritt-Testanleitung, auch zum Weitergeben an einen AI-Agenten: [web/TESTEN.md](web/TESTEN.md).
+
 Tests (simulierte AI-Antworten, keine Kosten) und Erreichbarkeitsprüfung der Anbieter:
 
 ```sh
