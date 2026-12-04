@@ -16,6 +16,17 @@ Desktop-App für Personalvermittler: Zielorganisationen recherchieren, Ansprechp
 
 Dazu: Datenbank, Datenschutz (Löschfristen, Sperrliste, Auskunft, Protokoll), kontextbezogene Hilfe auf jeder Seite, Beispieldaten zum gefahrlosen Ausprobieren.
 
+## Browser-Version (Windows, ohne Installation)
+
+`web/Recruiter-Pro.html` ist eine eigenständige Fassung für alle, die nichts installieren wollen: Datei doppelklicken, sie öffnet sich in Edge oder Chrome. Einmal unter Einstellungen den Claude- oder ChatGPT-Schlüssel eintragen, dann Fachrichtung und Gebiet wählen und „Suche starten“. Ergebnis: Liste mit Organisation, Ort, Region, Abteilung, Leitung, Sekretariat und Personalabteilung samt E-Mail, Prüfstatus und Quelle, exportierbar als Excel und CSV. Alle Daten bleiben im Browser, nichts wird automatisch versendet.
+
+Tests (simulierte AI-Antworten, keine Kosten) und Erreichbarkeitsprüfung der Anbieter:
+
+```sh
+node web/tests/mock-test.cjs <pfad>/node_modules/playwright-core shots/web
+node web/tests/cors-check.cjs <pfad>/node_modules/playwright-core
+```
+
 ## AI-Engines
 
 Wählbar unter Einstellungen → AI-Engines, getrennt für **Recherche** (braucht Websuche) und **Schreiben**:

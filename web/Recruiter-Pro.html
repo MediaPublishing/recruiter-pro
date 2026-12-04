@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruiter Pro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5bea'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --ink:#151b2c; --muted:#5d6579; --line:#e3e7f0;
+  --blue:#2f5bea; --blue-soft:#e9eefe; --green:#13795b; --green-soft:#e3f5ec;
+  --amber:#9a5b00; --amber-soft:#fff3dc; --red:#b42318; --red-soft:#fde8e6; --grey-soft:#eef0f4;
+  --side:#121a2e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.45 "Segoe UI",system-ui,-apple-system,"Inter",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--side);color:#dfe5f5;padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;margin:0 4px 18px}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:var(--blue);display:grid;place-items:center}
+.brand b{display:block;color:#fff;font-size:17px}
+.brand small{color:#9aa5c2;font-size:12px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#dfe5f5;background:none;border:0;text-align:left;width:100%}
+.nav:hover{background:#1d2742}
+.nav.on{background:var(--blue);color:#fff}
+.nav .n{width:22px;text-align:center;opacity:.9}
+.side-foot{margin-top:auto;font-size:12px;color:#9aa5c2;padding:8px 6px;line-height:1.5}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+main{padding:26px 32px 60px;min-width:0}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.help{background:var(--blue-soft);border-color:#cfdafc}
+.help b{color:#1c3aa8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}
+.grid .full{grid-column:1/-1}
+label.f{display:block;font-weight:600;margin-bottom:6px}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid #cfd5e2;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #b9c8fb;border-color:var(--blue)}
+textarea{min-height:90px;resize:vertical}
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px;max-height:260px;overflow:auto;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fbfcff}
+.regions label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid #cfd5e2;background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-weight:600}
+.btn:hover{background:#f2f4f9}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;padding:12px 22px;font-size:16px}
+.btn.primary:hover{background:#2449c9}
+.btn.small{padding:5px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.btn.danger{color:var(--red);border-color:#f1c4bf;background:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.link{background:none;border:0;color:var(--blue);padding:0;font-weight:600}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:4px 0}
+.muted{color:var(--muted)} .small{font-size:13px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--green-soft);color:var(--green)}
+.b-warn{background:var(--amber-soft);color:var(--amber)}
+.b-none{background:var(--grey-soft);color:#6b7286}
+.b-err{background:var(--red-soft);color:var(--red)}
+.b-blue{background:var(--blue-soft);color:#1c3aa8}
+.progress{height:10px;border-radius:99px;background:var(--grey-soft);overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:var(--blue);transition:width .3s}
+.log{font-size:13px;color:var(--muted);max-height:120px;overflow:auto;margin-top:6px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;max-height:70vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+th{position:sticky;top:0;background:#f6f8fc;text-align:left;font-weight:600;color:#3d4559;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+td{padding:9px 10px;border-bottom:1px solid #eef1f6;vertical-align:top}
+tr:hover td{background:#fafbff}
+td .name{font-weight:600}
+td .email{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;word-break:break-all}
+.cell-c{min-width:190px}
+.nf{color:#8a91a3;font-style:italic}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input[type=text]{max-width:280px}
+.notice{border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.notice.warn{background:var(--amber-soft);color:#6d4300}
+.notice.err{background:var(--red-soft);color:var(--red)}
+.notice.ok{background:var(--green-soft);color:#0d5a43}
+.hist{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hist:last-child{border-bottom:0}
+dialog{border:0;border-radius:14px;padding:0;max-width:760px;width:94vw;box-shadow:0 20px 60px rgba(10,20,50,.3)}
+dialog::backdrop{background:rgba(15,22,40,.45)}
+.dlg{padding:22px 24px}
+.dlg h2{margin-bottom:4px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:12px 0}
+.kv div:nth-child(odd){color:var(--muted)}
+.contact{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.contact h3{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.contact .grid{gap:8px 12px}
+.quote{font-size:12.5px;background:#f6f8fc;border-left:3px solid #cfd5e2;padding:6px 10px;margin-top:6px;color:#3d4559}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.steps span{background:#fff;border-radius:8px;padding:5px 10px;font-size:13.5px}
+.steps b{color:var(--blue);margin-right:4px}
+.hidden{display:none!important}
+@media (max-width:900px){.app{grid-template-columns:1fr} aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap} .brand{margin:0 10px 0 0} .side-foot{display:none} .grid{grid-template-columns:1fr} main{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand">
+    <div class="logo"><svg width="22" height="22" viewBox="0 0 32 32"><circle cx="14" cy="14" r="8" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M20 20l7 7" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></div>
+    <div><b>Recruiter Pro</b><small>Recherche für jede Branche</small></div>
+  </div>
+  <button class="nav on" data-view="suche"><span class="n">🔎</span>Neue Suche</button>
+  <button class="nav" data-view="ergebnis"><span class="n">📋</span>Ergebnisliste</button>
+  <button class="nav" data-view="verlauf"><span class="n">🗂️</span>Gespeicherte Suchen</button>
+  <button class="nav" data-view="einstellungen"><span class="n">⚙️</span>Einstellungen</button>
+  <button class="nav" data-view="hilfe"><span class="n">❓</span>Hilfe & Datenschutz</button>
+  <div class="side-foot">
+    <div id="engineState"></div>
+    <div style="margin-top:8px">Alle Daten bleiben in diesem Browser auf deinem Computer. Es wird nichts automatisch versendet.</div>
+  </div>
+</aside>
+
+<main>
+<!-- ============ NEUE SUCHE ============ -->
+<section id="v-suche">
+  <h1>Neue Suche</h1>
+  <p class="sub">Fachrichtung eingeben, Gebiet wählen, starten. Die Liste baut sich danach von selbst auf.</p>
+
+  <div id="keyNotice" class="notice warn hidden">Bevor es losgeht: Unter <button class="link" data-goto="einstellungen">Einstellungen</button> einmalig den AI-Schlüssel eintragen.</div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label class="f" for="preset">Branche</label>
+        <select id="preset"></select>
+      </div>
+      <div>
+        <label class="f" for="spec">Fachrichtung / Spezialisierung</label>
+        <input type="text" id="spec" list="specList" placeholder="z. B. Gefäßchirurgie" autocomplete="off">
+        <datalist id="specList"></datalist>
+      </div>
+      <div>
+        <label class="f" for="country">Land</label>
+        <select id="country">
+          <option value="DE">Deutschland</option>
+          <option value="AT">Österreich</option>
+          <option value="CH">Schweiz</option>
+          <option value="XX">Anderes Land …</option>
+        </select>
+        <input type="text" id="countryOther" class="hidden" style="margin-top:8px" placeholder="Land, z. B. Niederlande">
+      </div>
+      <div>
+        <label class="f" for="depth">Gründlichkeit <small>(mehr Durchgänge finden mehr, kosten mehr)</small></label>
+        <select id="depth">
+          <option value="1">Schnell: 1 Suchdurchgang je Region</option>
+          <option value="2" selected>Gründlich: 2 Durchgänge je Region (empfohlen)</option>
+          <option value="3">Sehr gründlich: 3 Durchgänge je Region</option>
+        </select>
+      </div>
+      <div class="full">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <label class="f" style="margin:0" id="regionLabel">Bundesländer</label>
+          <div class="row"><button class="btn small" id="allRegions">Alle</button><button class="btn small" id="noRegions">Keine</button></div>
+        </div>
+        <div class="regions" id="regions"></div>
+        <input type="text" id="regionsOther" class="hidden" placeholder="Regionen mit Komma getrennt, z. B. Nordholland, Südholland. Leer lassen = ganzes Land">
+      </div>
+      <div class="full">
+        <details id="advanced">
+          <summary>Wen genau suchen? (vorbelegt, nur bei Bedarf ändern)</summary>
+          <div class="grid" style="margin-top:12px">
+            <div><label class="f" for="orgType">Art der Organisation</label><input type="text" id="orgType"></div>
+            <div><label class="f" for="deptTerm">Bezeichnung der Abteilung</label><input type="text" id="deptTerm"></div>
+            <div><label class="f" for="roleLead">Kontakt 1: Leitung</label><input type="text" id="roleLead"></div>
+            <div><label class="f" for="roleAssist">Kontakt 2: Sekretariat / Assistenz</label><input type="text" id="roleAssist"></div>
+            <div><label class="f" for="roleHr">Kontakt 3: Personalabteilung</label><input type="text" id="roleHr"></div>
+            <div><label class="f" for="sources">Gute Quellen für die Suche</label><input type="text" id="sources"></div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="startBtn">🔎 Suche starten</button>
+      <span class="muted small" id="estimate"></span>
+    </div>
+  </div>
+
+  <div class="card help">
+    <b>So funktioniert die Suche</b>
+    <div class="steps">
+      <span><b>1</b>Organisationen mit passender Abteilung finden, Region für Region</span>
+      <span><b>2</b>Für jede Organisation die Ansprechpartner und E-Mail-Adressen suchen</span>
+      <span><b>3</b>Jede Adresse mit Quelle prüfen und kennzeichnen</span>
+    </div>
+    <p class="small" style="margin:10px 0 0">Eine E-Mail-Adresse gilt nur als <span class="badge b-ok">✓ belegt</span>, wenn sie wörtlich auf der angegebenen Seite steht. Alles andere wird als <span class="badge b-warn">⚠ prüfen</span> oder <span class="badge b-none">nicht gefunden</span> markiert. Adressen werden nie aus Namen zusammengesetzt.</p>
+  </div>
+</section>
+
+<!-- ============ ERGEBNISLISTE ============ -->
+<section id="v-ergebnis" class="hidden">
+  <div id="noResult" class="card"><h2>Noch keine Suche</h2><p class="muted">Starte unter <button class="link" data-goto="suche">Neue Suche</button> eine Recherche. Die Ergebnisse erscheinen dann hier.</p></div>
+  <div id="resultArea" class="hidden">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div><h1 id="resTitle"></h1><p class="sub" id="resSub"></p></div>
+      <div class="row">
+        <button class="btn" id="exportXlsx">⬇ Excel</button>
+        <button class="btn" id="exportCsv">⬇ CSV</button>
+      </div>
+    </div>
+
+    <div class="card" id="runCard">
+      <div class="row" style="justify-content:space-between">
+        <b id="runText"></b>
+        <div class="row">
+          <button class="btn small" id="pauseBtn">Anhalten</button>
+          <button class="btn small" id="resumeBtn">Fortsetzen</button>
+          <button class="btn small" id="moreBtn" title="Weiteren Suchdurchgang über alle Regionen starten">＋ Weitere Organisationen suchen</button>
+        </div>
+      </div>
+      <div class="progress"><div id="bar" style="width:0"></div></div>
+      <div class="row small muted" style="justify-content:space-between">
+        <span id="usageText"></span>
+        <button class="link small" id="logToggle">Protokoll anzeigen</button>
+      </div>
+      <div class="log hidden" id="log"></div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <input type="text" id="filter" placeholder="Filtern nach Name, Ort, Region …">
+      <label class="row small"><input type="checkbox" id="onlyHr"> nur mit Personal-E-Mail</label>
+      <label class="row small"><input type="checkbox" id="onlyDone"> nur fertig recherchierte</label>
+      <span class="muted small" id="countText"></span>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr id="thead"></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div>
+    <p class="small muted">Tipp: Auf eine Zeile klicken, um Quellen, Zitate und Stellenanzeigen zu sehen oder Angaben von Hand zu korrigieren.</p>
+  </div>
+</section>
+
+<!-- ============ VERLAUF ============ -->
+<section id="v-verlauf" class="hidden">
+  <h1>Gespeicherte Suchen</h1>
+  <p class="sub">Jede Suche bleibt in diesem Browser gespeichert und kann jederzeit wieder geöffnet, ergänzt oder exportiert werden.</p>
+  <div class="card" id="histList"></div>
+  <div class="card">
+    <h2>Sicherung</h2>
+    <p class="muted small">Die Daten liegen nur in diesem Browser. Lade ab und zu eine Sicherung herunter, z. B. bevor du den Browserverlauf löschst oder den Computer wechselst.</p>
+    <div class="row">
+      <button class="btn" id="backupBtn">⬇ Sicherung herunterladen</button>
+      <label class="btn">⬆ Sicherung laden<input type="file" id="restoreFile" accept=".json" class="hidden"></label>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EINSTELLUNGEN ============ -->
+<section id="v-einstellungen" class="hidden">
+  <h1>Einstellungen</h1>
+  <p class="sub">Einmal einrichten, danach musst du hier nichts mehr tun.</p>
+  <div class="card">
+    <h2>AI-Anbieter</h2>
+    <div class="grid">
+      <div>
+        <label class="f" for="provider">Anbieter</label>
+        <select id="provider">
+          <option value="anthropic">Claude (Anthropic), empfohlen</option>
+          <option value="openai">ChatGPT (OpenAI)</option>
+        </select>
+      </div>
+      <div>
+        <label class="f" for="model">Modell</label>
+        <select id="model"></select>
+      </div>
+      <div class="full">
+        <label class="f" for="apiKey">API-Schlüssel <small id="keyHint"></small></label>
+        <input type="password" id="apiKey" placeholder="Schlüssel hier einfügen" autocomplete="off">
+        <label class="row small" style="margin-top:8px"><input type="checkbox" id="rememberKey" checked> Auf diesem Computer merken (sonst nach dem Schließen des Browsers neu eingeben)</label>
+      </div>
+      <div><label class="f" for="parallel">Gleichzeitige Anfragen</label>
+        <select id="parallel"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+      <div><label class="f" for="maxSearches">Websuchen pro Anfrage (max.)</label>
+        <select id="maxSearches"><option>5</option><option selected>8</option><option>12</option><option>20</option></select></div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn primary" id="saveSettings">Speichern</button>
+      <button class="btn" id="testKey">Verbindung testen</button>
+      <span id="testResult" class="small"></span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Daten</h2>
+    <div class="row">
+      <button class="btn danger" id="wipeBtn">Alle gespeicherten Suchen löschen</button>
+      <button class="btn danger" id="wipeKeyBtn">Schlüssel löschen</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HILFE ============ -->
+<section id="v-hilfe" class="hidden">
+  <h1>Hilfe & Datenschutz</h1>
+  <div class="card">
+    <h2>In drei Schritten zur Liste</h2>
+    <ol>
+      <li><b>Einmalig:</b> Unter Einstellungen den API-Schlüssel eintragen (bei Claude: console.anthropic.com → API Keys) und „Verbindung testen“ klicken.</li>
+      <li><b>Suche:</b> Branche, Fachrichtung und Gebiet wählen, „Suche starten“. Das Fenster offen lassen, bis der Balken voll ist. Angehaltene Suchen lassen sich fortsetzen.</li>
+      <li><b>Liste:</b> Ergebnisse prüfen, bei Bedarf eine Zeile anklicken und korrigieren, dann als Excel oder CSV herunterladen.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Was die Kennzeichnungen bedeuten</h2>
+    <p><span class="badge b-ok">✓ belegt</span> Die Adresse steht wörtlich auf der verlinkten Seite (laut Zitat). Trotzdem gilt: Seiten können veraltet sein.</p>
+    <p><span class="badge b-warn">⚠ prüfen</span> Die AI hat eine Adresse genannt, aber kein passendes wörtliches Zitat geliefert, oder die Adresse gehört zu einer fremden Domain. Vor dem Versand bitte auf der Quelle nachsehen.</p>
+    <p><span class="badge b-none">nicht gefunden</span> Auf den durchsuchten Seiten stand keine Adresse. Die AI darf hier nichts ergänzen.</p>
+    <p><span class="badge b-blue">✎ von Hand</span> Du hast die Angabe selbst eingetragen oder bestätigt.</p>
+  </div>
+  <div class="card">
+    <h2>Vollständigkeit</h2>
+    <p>Die Suche läuft Region für Region und in mehreren Durchgängen. Jeder weitere Durchgang bekommt die schon gefundenen Organisationen mit und sucht gezielt nach fehlenden. Mit „Weitere Organisationen suchen“ kannst du jederzeit einen zusätzlichen Durchgang starten. Eine Websuche kann trotzdem nie eine Vollständigkeit garantieren; für Kliniken in Deutschland sind die Qualitätsberichte und der Bundes-Klinik-Atlas gute Gegenproben.</p>
+  </div>
+  <div class="card">
+    <h2>Datenschutz</h2>
+    <ul>
+      <li>Alle Ergebnisse und Einstellungen liegen nur in diesem Browser auf diesem Computer. Es gibt keinen Server von Recruiter Pro.</li>
+      <li>An den AI-Anbieter gehen nur die Suchaufträge (Fachrichtung, Region, Organisationsname). Bewerberdaten werden nicht übertragen und sollten nicht in die Felder eingegeben werden.</li>
+      <li>Gesammelt werden dienstliche Kontaktdaten aus öffentlichen Quellen. Kläre Rechtsgrundlage, Informationspflichten und die Regeln zur E-Mail-Ansprache (in Deutschland DSGVO und UWG) mit deinem Datenschutzbeauftragten, bevor die Datenbank wächst.</li>
+      <li>Löschen: Einzelne Suchen unter „Gespeicherte Suchen“, alles unter Einstellungen.</li>
+      <li>Recruiter Pro versendet nie selbst E-Mails. „✉ Entwurf“ öffnet nur dein Mailprogramm mit vorausgefüllten Empfängern.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Kosten</h2>
+    <p>Die App selbst kostet nichts. Abgerechnet wird nur die Nutzung beim AI-Anbieter, direkt über deinen Schlüssel. Während der Suche siehst du die verbrauchten Tokens, Websuchen und eine grobe Kostenschätzung. Tipp: Erst mit einem Bundesland testen.</p>
+  </div>
+</section>
+</main>
+</div>
+
+<!-- Detaildialog -->
+<dialog id="detail"><div class="dlg" id="detailBody"></div></dialog>
+
+<script>
+"use strict";
+/* ================= Grunddaten ================= */
+const PRESETS = {
+  medizin: { label:"Medizin: Kliniken & Krankenhäuser", orgType:"Kliniken und Krankenhäuser", deptTerm:"Fachabteilung (Klinik, Abteilung, Sektion oder Zentrum)",
+    roleLead:"Chefarzt / Chefärztin der Fachabteilung", roleAssist:"Chefarztsekretariat", roleHr:"Personalabteilung bzw. ärztliches Recruiting",
+    sources:"Qualitätsberichte der Krankenhäuser, Bundes-Klinik-Atlas, Krankenhausverzeichnisse, Websites der Klinikträger",
+    cols:["Chefarzt / Chefärztin","Sekretariat","Personalabteilung"],
+    specs:["Allgemeinchirurgie","Anästhesiologie","Augenheilkunde","Dermatologie","Gefäßchirurgie","Geriatrie","Gastroenterologie","Gynäkologie und Geburtshilfe","Hals-Nasen-Ohrenheilkunde","Herzchirurgie","Innere Medizin","Intensivmedizin","Kardiologie","Kinder- und Jugendmedizin","Kinderchirurgie","Mund-Kiefer-Gesichtschirurgie","Nephrologie","Neurochirurgie","Neurologie","Nuklearmedizin","Onkologie","Orthopädie und Unfallchirurgie","Palliativmedizin","Pathologie","Plastische Chirurgie","Pneumologie","Psychiatrie und Psychotherapie","Psychosomatik","Radiologie","Strahlentherapie","Thoraxchirurgie","Urologie","Viszeralchirurgie"] },
+  pflege: { label:"Pflege: Heime & Dienste", orgType:"Pflegeheime, Seniorenzentren und ambulante Pflegedienste", deptTerm:"Bereich",
+    roleLead:"Einrichtungsleitung / Pflegedienstleitung", roleAssist:"Verwaltung / Sekretariat", roleHr:"Personalabteilung / Bewerbermanagement",
+    sources:"Pflegelotse, Heimverzeichnisse, Websites der Träger",
+    cols:["Leitung","Verwaltung","Personal"],
+    specs:["Altenpflege","Intensivpflege","Palliativpflege","Ambulante Pflege","Demenzbetreuung"] },
+  unternehmen: { label:"Industrie & Technik: Unternehmen", orgType:"Unternehmen", deptTerm:"Abteilung bzw. Geschäftsbereich",
+    roleLead:"Leitung der Abteilung bzw. des Bereichs", roleAssist:"Assistenz der Leitung", roleHr:"HR / Recruiting",
+    sources:"Branchenverzeichnisse, Handelsregister-Auszüge, Verbandslisten, Karriereseiten",
+    cols:["Bereichsleitung","Assistenz","HR / Recruiting"],
+    specs:["Automatisierungstechnik","Elektrotechnik","Maschinenbau","Medizintechnik","Softwareentwicklung","Qualitätsmanagement","Einkauf","Vertrieb","Logistik"] },
+  it: { label:"IT & Software: Unternehmen", orgType:"IT- und Softwareunternehmen", deptTerm:"Team bzw. Fachbereich",
+    roleLead:"Leitung des Fachbereichs (z. B. CTO, Head of)", roleAssist:"Office-Management / Assistenz", roleHr:"HR / Talent Acquisition",
+    sources:"Branchenverzeichnisse, Startup-Datenbanken, Karriereseiten",
+    cols:["Fachbereichsleitung","Assistenz","Talent Acquisition"],
+    specs:["Backend-Entwicklung","Cloud & DevOps","Data Science","IT-Sicherheit","SAP","Frontend-Entwicklung"] },
+  recht: { label:"Recht & Steuern: Kanzleien", orgType:"Kanzleien", deptTerm:"Fach- bzw. Rechtsgebiet",
+    roleLead:"Partner/in des Fachgebiets", roleAssist:"Sekretariat", roleHr:"Personal / Recruiting",
+    sources:"Anwaltsverzeichnisse, Kammerverzeichnisse, Kanzlei-Rankings",
+    cols:["Partner/in","Sekretariat","Personal"],
+    specs:["Arbeitsrecht","Steuerrecht","Gesellschaftsrecht","Medizinrecht","IT-Recht"] },
+  eigene: { label:"Eigene Branche …", orgType:"", deptTerm:"Abteilung", roleLead:"Leitung der Abteilung", roleAssist:"Sekretariat / Assistenz", roleHr:"Personalabteilung",
+    sources:"", cols:["Leitung","Sekretariat","Personal"], specs:[] },
+};
+const REGIONS = {
+  DE:{label:"Bundesländer",list:["Baden-Württemberg","Bayern","Berlin","Brandenburg","Bremen","Hamburg","Hessen","Mecklenburg-Vorpommern","Niedersachsen","Nordrhein-Westfalen","Rheinland-Pfalz","Saarland","Sachsen","Sachsen-Anhalt","Schleswig-Holstein","Thüringen"]},
+  AT:{label:"Bundesländer",list:["Burgenland","Kärnten","Niederösterreich","Oberösterreich","Salzburg","Steiermark","Tirol","Vorarlberg","Wien"]},
+  CH:{label:"Kantone",list:["Aargau","Appenzell Ausserrhoden","Appenzell Innerrhoden","Basel-Landschaft","Basel-Stadt","Bern","Freiburg","Genf","Glarus","Graubünden","Jura","Luzern","Neuenburg","Nidwalden","Obwalden","Schaffhausen","Schwyz","Solothurn","St. Gallen","Tessin","Thurgau","Uri","Waadt","Wallis","Zug","Zürich"]},
+};
+const COUNTRY_NAME = {DE:"Deutschland",AT:"Österreich",CH:"Schweiz"};
+const MODELS = {
+  anthropic:[["claude-sonnet-5-5","Claude Sonnet 5.5 (empfohlen)"],["claude-opus-5-5","Claude Opus 5.5 (gründlichste Recherche)"],["claude-haiku-5-5","Claude Haiku 5.5 (günstig)"]],
+  openai:[["gpt-5","GPT-5"],["gpt-5-mini","GPT-5 mini (günstig)"]],
+};
+// Grobe Preise in USD pro Million Tokens (Ein/Aus) und pro Websuche. Nur Schätzung.
+const PRICE = {"claude-sonnet-5-5":[3,15],"claude-opus-5-5":[5,25],"claude-haiku-5-5":[1,5],"gpt-5":[1.25,10],"gpt-5-mini":[0.25,2]};
+const PRICE_SEARCH = 0.01;
+
+/* ================= Speicher ================= */
+const LS = "recruiterpro.v1";
+const KEYSTORE = "recruiterpro.key";
+let db = load();
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && d.searches) return d; }catch(e){}
+  return { settings:{provider:"anthropic",model:"claude-sonnet-5-5",parallel:3,maxSearches:8,lastPreset:"medizin"}, searches:[], current:null };
+}
+let saveTimer=null;
+function save(now){
+  clearTimeout(saveTimer);
+  const doit=()=>{ try{ localStorage.setItem(LS, JSON.stringify(db)); }catch(e){ toastErr("Speichern im Browser fehlgeschlagen: "+e.message); } };
+  if(now) doit(); else saveTimer=setTimeout(doit,400);
+}
+function getKey(){ return sessionStorage.getItem(KEYSTORE) || localStorage.getItem(KEYSTORE) || ""; }
+function setKey(k, remember){
+  localStorage.removeItem(KEYSTORE); sessionStorage.removeItem(KEYSTORE);
+  if(k) (remember?localStorage:sessionStorage).setItem(KEYSTORE,k);
+}
+
+/* ================= Helfer ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const norm = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss")
+  .replace(/\b(gmbh|ggmbh|ag|kg|e\.?v\.?|ggmbh|mbh|klinikum|kliniken|klinik|krankenhaus|hospital|spital|st\.?|sankt)\b/g," ").replace(/[^a-z0-9]+/g," ").trim();
+function fmtDate(t){ return new Date(t).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"}); }
+function safeUrl(u){ u=String(u||"").trim(); if(!u) return ""; if(!/^https?:\/\//i.test(u)) u="https://"+u; try{ return new URL(u).href; }catch(e){ return ""; } }
+function host(u){ try{ return new URL(safeUrl(u)).hostname.replace(/^www\./,""); }catch(e){ return ""; } }
+function baseDomain(h){ const p=String(h||"").toLowerCase().split(".").filter(Boolean); if(p.length<=2) return p.join("."); const sl=["co","com","or","ac","gv","org"]; return sl.includes(p[p.length-2])? p.slice(-3).join(".") : p.slice(-2).join("."); }
+function toastErr(msg){ const s=current(); if(s) logLine(s,"⚠ "+msg); else alert(msg); }
+
+/* ================= Navigation ================= */
+function show(view){
+  $$("main>section").forEach(s=>s.classList.toggle("hidden", s.id!=="v-"+view));
+  $$(".nav").forEach(b=>b.classList.toggle("on", b.dataset.view===view));
+  if(view==="ergebnis") renderResult();
+  if(view==="verlauf") renderHistory();
+  if(view==="einstellungen") fillSettings();
+  window.scrollTo(0,0);
+}
+$$(".nav").forEach(b=>b.onclick=()=>show(b.dataset.view));
+document.addEventListener("click",e=>{ const g=e.target.closest("[data-goto]"); if(g) show(g.dataset.goto); });
+
+/* ================= Suchformular ================= */
+function fillPresetSelect(){
+  $("#preset").innerHTML = Object.entries(PRESETS).map(([k,p])=>`<option value="${k}">${esc(p.label)}</option>`).join("");
+  $("#preset").value = db.settings.lastPreset || "medizin";
+  applyPreset();
+}
+function applyPreset(){
+  const p = PRESETS[$("#preset").value];
+  for(const f of ["orgType","deptTerm","roleLead","roleAssist","roleHr","sources"]) $("#"+f).value = p[f];
+  $("#specList").innerHTML = p.specs.map(s=>`<option value="${esc(s)}">`).join("");
+  $("#spec").placeholder = p.specs.length ? "z. B. "+p.specs[Math.min(4,p.specs.length-1)] : "z. B. Ihre Spezialisierung";
+  if($("#preset").value==="eigene") $("#advanced").open = true;
+  updateEstimate();
+}
+function fillRegions(){
+  const c = $("#country").value;
+  $("#countryOther").classList.toggle("hidden", c!=="XX");
+  $("#regionsOther").classList.toggle("hidden", c!=="XX");
+  $("#regions").classList.toggle("hidden", c==="XX");
+  if(c==="XX"){ $("#regionLabel").textContent="Regionen"; updateEstimate(); return; }
+  $("#regionLabel").textContent = REGIONS[c].label;
+  $("#regions").innerHTML = REGIONS[c].list.map(r=>`<label><input type="checkbox" value="${esc(r)}" checked> ${esc(r)}</label>`).join("");
+  updateEstimate();
+}
+function selectedRegions(){
+  if($("#country").value==="XX"){
+    const r = $("#regionsOther").value.split(",").map(s=>s.trim()).filter(Boolean);
+    return r.length? r : ["ganzes Land"];
+  }
+  return $$("#regions input:checked").map(i=>i.value);
+}
+function updateEstimate(){
+  const n = selectedRegions().length, d = +$("#depth").value;
+  $("#estimate").textContent = n ? `${n} Region${n>1?"en":""} × ${d} ${d>1?"Durchgänge":"Durchgang"}, danach Kontaktsuche je Organisation.` : "Bitte mindestens eine Region wählen.";
+}
+$("#preset").onchange = ()=>{ db.settings.lastPreset=$("#preset").value; save(); applyPreset(); };
+$("#country").onchange = fillRegions;
+$("#depth").onchange = updateEstimate;
+$("#regions").onchange = updateEstimate;
+$("#regionsOther").oninput = updateEstimate;
+$("#allRegions").onclick = ()=>{ $$("#regions input").forEach(i=>i.checked=true); updateEstimate(); };
+$("#noRegions").onclick = ()=>{ $$("#regions input").forEach(i=>i.checked=false); updateEstimate(); };
+
+$("#startBtn").onclick = ()=>{
+  const spec = $("#spec").value.trim();
+  if(!spec){ $("#spec").focus(); $("#spec").style.borderColor="var(--red)"; return; }
+  $("#spec").style.borderColor="";
+  const regions = selectedRegions();
+  if(!regions.length) return;
+  if(!getKey()){ show("einstellungen"); $("#apiKey").focus(); $("#testResult").innerHTML='<span class="badge b-warn">Bitte zuerst den Schlüssel eintragen</span>'; return; }
+  const c = $("#country").value;
+  const country = c==="XX" ? ($("#countryOther").value.trim()||"unbekanntes Land") : COUNTRY_NAME[c];
+  const presetKey = $("#preset").value;
+  const s = {
+    id:uid(), created:Date.now(), spec, country, countryCode:c, preset:presetKey,
+    cols: PRESETS[presetKey].cols,
+    profile:{ orgType:$("#orgType").value.trim()||"Organisationen", deptTerm:$("#deptTerm").value.trim()||"Abteilung",
+      roleLead:$("#roleLead").value.trim(), roleAssist:$("#roleAssist").value.trim(), roleHr:$("#roleHr").value.trim(), sources:$("#sources").value.trim() },
+    depth:+$("#depth").value,
+    tasks: [], orgs: [], log: [], usage:{inTok:0,outTok:0,searches:0,calls:0}, model:db.settings.model, state:"running",
+  };
+  for(let pass=1; pass<=s.depth; pass++) for(const r of regions) s.tasks.push({id:uid(), kind:"find", region:r, pass, status:"open"});
+  db.searches.unshift(s); db.current = s.id; save(true);
+  show("ergebnis"); run(s);
+};
+
+/* ================= Einstellungen ================= */
+function fillModels(){
+  const p = $("#provider").value;
+  $("#model").innerHTML = MODELS[p].map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("");
+  if(MODELS[p].some(m=>m[0]===db.settings.model)) $("#model").value = db.settings.model;
+  $("#keyHint").innerHTML = p==="anthropic"
+    ? '(erhältst du unter <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>)'
+    : '(erhältst du unter <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a>)';
+}
+function fillSettings(){
+  $("#provider").value = db.settings.provider; fillModels();
+  $("#apiKey").value = getKey();
+  $("#rememberKey").checked = !sessionStorage.getItem(KEYSTORE);
+  $("#parallel").value = String(db.settings.parallel); $("#maxSearches").value = String(db.settings.maxSearches);
+}
+$("#provider").onchange = fillModels;
+function readSettings(){
+  db.settings.provider=$("#provider").value; db.settings.model=$("#model").value;
+  db.settings.parallel=+$("#parallel").value; db.settings.maxSearches=+$("#maxSearches").value;
+  setKey($("#apiKey").value.trim(), $("#rememberKey").checked);
+  save(true); updateEngineState();
+}
+$("#saveSettings").onclick = ()=>{ readSettings(); $("#testResult").innerHTML='<span class="badge b-ok">Gespeichert</span>'; };
+$("#testKey").onclick = async ()=>{
+  readSettings();
+  $("#testResult").innerHTML='<span class="badge b-blue">Teste …</span>';
+  try{
+    const r = await callAI("Antworte nur mit dem Wort OK.", {search:false, maxTokens:20});
+    $("#testResult").innerHTML = '<span class="badge b-ok">✓ Verbindung steht</span> <span class="muted">'+esc(r.text.slice(0,40))+'</span>';
+  }catch(e){ $("#testResult").innerHTML = '<span class="badge b-err">'+esc(e.message)+'</span>'; }
+};
+$("#wipeBtn").onclick = ()=>{ if(confirm("Wirklich alle gespeicherten Suchen löschen? Das lässt sich nicht rückgängig machen.")){ stopAll(); db.searches=[]; db.current=null; save(true); renderHistory(); } };
+$("#wipeKeyBtn").onclick = ()=>{ setKey("",true); $("#apiKey").value=""; updateEngineState(); };
+function updateEngineState(){
+  const ok = !!getKey();
+  $("#engineState").innerHTML = `<span class="dot" style="background:${ok?"#3ccf8e":"#f0b429"}"></span>${ok? esc(db.settings.model) : "Kein AI-Schlüssel"}`;
+  $("#keyNotice").classList.toggle("hidden", ok);
+}
+
+/* ================= AI-Anbindung ================= */
+let webFetchOk = true;
+async function callAI(prompt, {search=true, maxTokens=6000, system="", signal}={}){
+  const key = getKey(); if(!key) throw new Error("Kein API-Schlüssel eingetragen");
+  const {provider, model, maxSearches} = db.settings;
+  if(provider==="anthropic"){
+    const tools = [];
+    if(search){
+      tools.push({type:"web_search_20250305", name:"web_search", max_uses:maxSearches});
+      if(webFetchOk) tools.push({type:"web_fetch_20250910", name:"web_fetch", max_uses:Math.max(3,Math.round(maxSearches/2))});
+    }
+    let messages = [{role:"user", content:prompt}], text="", usage={inTok:0,outTok:0,searches:0};
+    for(let turn=0; turn<4; turn++){
+      const body = {model, max_tokens:maxTokens, messages};
+      if(system) body.system = system;
+      if(tools.length) body.tools = tools;
+      const headers = {"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"};
+      if(tools.some(t=>t.name==="web_fetch")) headers["anthropic-beta"]="web-fetch-2025-09-10";
+      let v;
+      try{ v = await httpJSON("https://api.anthropic.com/v1/messages", headers, body, signal); }
+      catch(e){
+        if(webFetchOk && e.status===400 && /web_fetch|beta|tool/i.test(e.message)){ webFetchOk=false; return callAI(prompt,{search,maxTokens,system,signal}); }
+        throw e;
+      }
+      usage.inTok += (v.usage?.input_tokens||0) + (v.usage?.cache_read_input_tokens||0) + (v.usage?.cache_creation_input_tokens||0);
+      usage.outTok += v.usage?.output_tokens||0;
+      usage.searches += v.usage?.server_tool_use?.web_search_requests||0;
+      text += (v.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("");
+      if(v.stop_reason==="pause_turn"){ messages = [...messages, {role:"assistant", content:v.content}]; continue; }
+      break;
+    }
+    return {text, usage};
+  }
+  // OpenAI Responses API
+  const body = {model, input: (system? system+"\n\n":"")+prompt, max_output_tokens:maxTokens};
+  if(search) body.tools=[{type:"web_search"}];
+  const v = await httpJSON("https://api.openai.com/v1/responses", {"content-type":"application/json","authorization":"Bearer "+key}, body, signal);
+  let text = v.output_text || "";
+  let searches = 0;
+  for(const o of (v.output||[])){
+    if(o.type==="web_search_call") searches++;
+    if(!v.output_text && o.type==="message") text += (o.content||[]).filter(c=>c.type==="output_text").map(c=>c.text).join("");
+  }
+  return {text, usage:{inTok:v.usage?.input_tokens||0, outTok:v.usage?.output_tokens||0, searches}};
+}
+async function httpJSON(url, headers, body, signal){
+  for(let attempt=0; ; attempt++){
+    let res;
+    try{ res = await fetch(url,{method:"POST",headers,body:JSON.stringify(body),signal}); }
+    catch(e){
+      if(e.name==="AbortError") throw e;
+      if(attempt<3){ await sleep(3000*(attempt+1)); continue; }
+      throw new Error("Keine Verbindung zum AI-Anbieter (Internet oder Firewall prüfen)");
+    }
+    if(res.ok) return res.json();
+    const retry = [429,500,502,503,504,529].includes(res.status);
+    let msg = res.statusText;
+    try{ const j = await res.json(); msg = j.error?.message || j.message || msg; }catch(e){}
+    if(retry && attempt<5){ const ra = +res.headers.get("retry-after"); await sleep((ra? ra*1000 : 4000*2**attempt) + Math.random()*1000); continue; }
+    const err = new Error(res.status===401? "Schlüssel ungültig (401)" : res.status===403? "Zugriff verweigert (403): "+msg : res.status===400? "Anfrage abgelehnt: "+msg : `Fehler ${res.status}: ${msg}`);
+    err.status = res.status; throw err;
+  }
+}
+function extractJSON(text){
+  const blocks = [...text.matchAll(/```(?:json)?\s*([\s\S]*?)```/g)].map(m=>m[1]);
+  const cands = blocks.length? blocks.reverse() : [];
+  const first = text.search(/[\[{]/);
+  if(first>=0) cands.push(text.slice(first, Math.max(text.lastIndexOf("}"), text.lastIndexOf("]"))+1));
+  for(const c of cands){ try{ return JSON.parse(c); }catch(e){} }
+  throw new Error("Antwort der AI war nicht lesbar");
+}
+
+/* ================= Prompts ================= */
+const SYSTEM = `Du bist ein sorgfältiger Rechercheassistent für Personalvermittlung. Du arbeitest ausschließlich mit Websuche und dem Lesen von Webseiten. Du erfindest niemals Namen, E-Mail-Adressen, Telefonnummern oder URLs. Was du nicht belegen kannst, lässt du weg oder setzt es auf null. Deine Antwort endet immer mit genau einem JSON-Codeblock im verlangten Format.`;
+function findPrompt(s, t){
+  const p = s.profile;
+  const known = s.orgs.filter(o=>o.region===t.region || t.region==="ganzes Land").map(o=>`${o.name} (${o.ort})`);
+  return `Aufgabe: Finde möglichst vollständig alle ${p.orgType} in ${t.region==="ganzes Land"? s.country : t.region+" ("+s.country+")"}, die eine eigene ${p.deptTerm} für ${s.spec} haben.
+Zähle auch Einrichtungen, bei denen die Abteilung unter einem verwandten Namen geführt wird. Nimm nur Einträge auf, bei denen eine Quelle belegt, dass die Abteilung dort existiert.
+Gehe systematisch vor: suche nach größeren Städten und Landkreisen der Region, nach Verzeichnissen und Trägerlisten${p.sources? " (z. B. "+p.sources+")":""}.
+${known.length? `Bereits gefunden (NICHT erneut nennen, suche gezielt nach weiteren):\n${known.join("; ")}\n` : ""}
+Antworte am Ende mit diesem JSON:
+\`\`\`json
+{"organisationen":[{"name":"offizieller Name","ort":"Stadt","region":"${t.region==="ganzes Land"?"Region":t.region}","abteilung":"genaue Bezeichnung der Abteilung","abteilung_url":"URL der Abteilungsseite","website":"Hauptwebsite"}],"vermutlich_vollstaendig":true,"hinweis":"kurz"}
+\`\`\``;
+}
+function contactPrompt(s, o){
+  const p = s.profile;
+  return `Organisation: ${o.name}, ${o.ort} (${o.region}, ${s.country})
+Website: ${o.website||"unbekannt"}
+Abteilung: ${o.abteilung||s.spec}${o.abteilung_url? " ("+o.abteilung_url+")":""}
+
+Recherchiere die aktuellen Ansprechpartner:
+1. "leitung": ${p.roleLead} (Name mit Titel, E-Mail, Telefon)
+2. "sekretariat": ${p.roleAssist} (Name falls angegeben, E-Mail, Telefon)
+3. "personal": ${p.roleHr} (Name der zuständigen Person, E-Mail, Telefon). Das ist besonders wichtig.
+Außerdem: aktuelle Stellenanzeigen dieser Organisation für ${s.spec}, falls vorhanden.
+
+Regeln:
+- Nutze vorrangig die Website der Organisation: Abteilungsseite, Team, Kontakt, Karriere/Jobs, Impressum. Lies die Seiten.
+- Übernimm eine E-Mail-Adresse nur, wenn sie wörtlich auf einer Seite steht. Bilde NIEMALS Adressen nach Mustern wie vorname.nachname@domain.
+- Verschleierte Schreibweisen wie name[at]klinik.de schreibst du normal (name@klinik.de) und zitierst die Originalschreibweise.
+- Gib zu jeder E-Mail die URL der Seite ("quelle") und ein kurzes wörtliches Zitat ("zitat") an, in dem die Adresse steht.
+- Wenn du etwas nicht findest: null. Allgemeine Adressen (z. B. info@ oder bewerbung@) sind erlaubt, wenn sie ausdrücklich für diesen Zweck genannt sind.
+
+Antworte am Ende mit diesem JSON:
+\`\`\`json
+{"leitung":{"name":null,"funktion":null,"email":null,"telefon":null,"quelle":null,"zitat":null},
+ "sekretariat":{"name":null,"funktion":null,"email":null,"telefon":null,"quelle":null,"zitat":null},
+ "personal":{"name":null,"funktion":null,"email":null,"telefon":null,"quelle":null,"zitat":null},
+ "stellen":[{"titel":"","url":""}],
+ "hinweis":"kurz, z. B. was nicht auffindbar war"}
+\`\`\``;
+}
+
+/* ================= Prüfung der Kontakte ================= */
+function deobfuscate(q){
+  return String(q||"").toLowerCase()
+    .replace(/\s*[\[\(\{]\s*(at|ät|@)\s*[\]\)\}]\s*/g,"@").replace(/\s+(at)\s+/g,"@")
+    .replace(/\s*[\[\(\{]\s*(dot|punkt|\.)\s*[\]\)\}]\s*/g,".").replace(/\s+(dot|punkt)\s+/g,".")
+    .replace(/\s*@\s*/g,"@");
+}
+function checkContact(c, website){
+  const out = {name:clean(c?.name), funktion:clean(c?.funktion), email:clean(c?.email), telefon:clean(c?.telefon), quelle:safeUrl(c?.quelle), zitat:clean(c?.zitat), status:"none", warn:""};
+  if(out.email){
+    out.email = out.email.replace(/^mailto:/i,"").trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(out.email)){ out.warn="Adresse unvollständig"; out.status="warn"; return out; }
+    const quoted = out.zitat && deobfuscate(out.zitat).includes(out.email);
+    out.status = quoted && out.quelle ? "ok" : "warn";
+    if(!out.quelle) out.warn = "keine Quelle";
+    else if(!quoted) out.warn = "nicht wörtlich belegt";
+    const wd = baseDomain(host(website)), ed = baseDomain(out.email.split("@")[1]), qd = baseDomain(host(out.quelle));
+    if(out.status==="ok" && wd && ed!==wd && qd!==ed){ out.status="warn"; out.warn="andere Domain als Website"; }
+  }
+  return out;
+}
+function clean(v){ if(v==null) return ""; v=String(v).trim(); return /^(null|none|n\/a|unbekannt|nicht gefunden|-|–)$/i.test(v)? "" : v; }
+
+/* ================= Ablauf ================= */
+const runners = {}; // id -> {abort:AbortController}
+function current(){ return db.searches.find(s=>s.id===db.current) || null; }
+function logLine(s, t){ s.log.push(new Date().toLocaleTimeString("de-DE")+"  "+t); if(s.log.length>300) s.log.shift(); if(s.id===db.current) renderLog(s); }
+function stopAll(){ for(const id in runners){ runners[id].abort.abort(); } }
+
+async function run(s){
+  if(runners[s.id]) return;
+  const ac = new AbortController(); runners[s.id] = {abort:ac};
+  s.state="running"; s.error=""; save(); logLine(s,"Suche gestartet");
+  renderResult();
+  // unterbrochene Aufgaben wieder öffnen
+  s.tasks.forEach(t=>{ if(t.status==="doing") t.status="open"; });
+  s.orgs.forEach(o=>{ if(o.status==="doing") o.status="open"; });
+  const par = db.settings.parallel;
+  try{
+    // Phase 1: Organisationen finden (Durchgang für Durchgang, damit spätere Durchgänge die Treffer kennen)
+    const passes = [...new Set(s.tasks.map(t=>t.pass))].sort((a,b)=>a-b);
+    for(const pass of passes){
+      const todo = s.tasks.filter(t=>t.pass===pass && t.status==="open");
+      await pool(todo, par, t=>doFind(s,t,ac.signal), ac.signal);
+    }
+    // Phase 2: Kontakte je Organisation
+    const todo = s.orgs.filter(o=>o.status==="open");
+    await pool(todo, par, o=>doContacts(s,o,ac.signal), ac.signal);
+    const failed = s.tasks.filter(t=>t.status==="error").length + s.orgs.filter(o=>o.status==="error").length;
+    s.state = failed? "partial":"done";
+    logLine(s, failed? `Fertig, ${failed} Schritte mit Fehler (mit „Fortsetzen“ erneut versuchen)` : "Fertig");
+  }catch(e){
+    if(e.name==="AbortError"){ s.state="paused"; logLine(s,"Angehalten"); }
+    else { s.state="error"; s.error=e.message; logLine(s,"Fehler: "+e.message); }
+  }finally{
+    s.tasks.forEach(t=>{ if(t.status==="doing") t.status="open"; });
+    s.orgs.forEach(o=>{ if(o.status==="doing") o.status="open"; });
+    delete runners[s.id]; save(true); renderResult();
+  }
+}
+async function pool(items, n, fn, signal){
+  let i=0; let fatal=null;
+  const worker = async ()=>{
+    while(i<items.length && !fatal){
+      if(signal.aborted) throw new DOMException("abort","AbortError");
+      const it = items[i++];
+      try{ await fn(it); }
+      catch(e){ if(e.name==="AbortError" || e.status===401 || e.status===403){ fatal=e; } }
+    }
+  };
+  await Promise.all(Array.from({length:Math.min(n,items.length)}, worker));
+  if(fatal) throw fatal;
+  if(signal.aborted) throw new DOMException("abort","AbortError");
+}
+function addUsage(s,u){ s.usage.inTok+=u.inTok; s.usage.outTok+=u.outTok; s.usage.searches+=u.searches; s.usage.calls++; }
+
+async function doFind(s,t,signal){
+  t.status="doing"; renderProgress(s);
+  logLine(s, `Suche Organisationen: ${t.region} (Durchgang ${t.pass})`);
+  try{
+    const r = await callAI(findPrompt(s,t), {system:SYSTEM, signal, maxTokens:8000});
+    addUsage(s,r.usage);
+    const j = extractJSON(r.text);
+    const list = Array.isArray(j)? j : (j.organisationen||[]);
+    let added=0;
+    for(const x of list){
+      if(!x || !x.name) continue;
+      const o = {id:uid(), name:clean(x.name), ort:clean(x.ort), region:clean(x.region)||t.region, abteilung:clean(x.abteilung),
+        abteilung_url:safeUrl(x.abteilung_url), website:safeUrl(x.website), status:"open", foundIn:t.pass};
+      if(t.region!=="ganzes Land") o.region=t.region;
+      const k = norm(o.name)+"|"+norm(o.ort);
+      const dupe = s.orgs.find(e=> norm(e.name)+"|"+norm(e.ort)===k || (o.abteilung_url && e.abteilung_url===o.abteilung_url));
+      if(dupe){ if(!dupe.abteilung_url && o.abteilung_url) dupe.abteilung_url=o.abteilung_url; continue; }
+      s.orgs.push(o); added++;
+    }
+    t.found = added; t.status="done";
+    logLine(s, `${t.region}: ${added} neue Organisation${added===1?"":"en"}${j.hinweis? " · "+j.hinweis:""}`);
+  }catch(e){
+    if(e.name==="AbortError"){ t.status="open"; throw e; }
+    t.status="error"; t.error=e.message; logLine(s, `${t.region}: ${e.message}`); throw e;
+  }finally{ save(); renderResultLight(s); }
+}
+async function doContacts(s,o,signal){
+  o.status="doing"; renderResultLight(s);
+  try{
+    const r = await callAI(contactPrompt(s,o), {system:SYSTEM, signal, maxTokens:6000});
+    addUsage(s,r.usage);
+    const j = extractJSON(r.text);
+    for(const k of ["leitung","sekretariat","personal"]){
+      if(o[k] && o[k].manual) continue;
+      o[k] = checkContact(j[k], o.website);
+    }
+    o.stellen = (Array.isArray(j.stellen)? j.stellen:[]).filter(x=>x && x.url).map(x=>({titel:clean(x.titel)||"Stellenanzeige", url:safeUrl(x.url)})).filter(x=>x.url);
+    o.hinweis = clean(j.hinweis);
+    o.checked = Date.now(); o.status="done"; o.error="";
+  }catch(e){
+    if(e.name==="AbortError"){ o.status="open"; throw e; }
+    o.status="error"; o.error=e.message; logLine(s, `${o.name}: ${e.message}`); throw e;
+  }finally{ save(); renderResultLight(s); }
+}
+
+$("#pauseBtn").onclick = ()=>{ const s=current(); if(s && runners[s.id]) runners[s.id].abort.abort(); };
+$("#resumeBtn").onclick = ()=>{
+  const s=current(); if(!s) return;
+  if(!getKey()){ show("einstellungen"); return; }
+  s.tasks.forEach(t=>{ if(t.status==="error") t.status="open"; });
+  s.orgs.forEach(o=>{ if(o.status==="error") o.status="open"; });
+  run(s);
+};
+$("#moreBtn").onclick = ()=>{
+  const s=current(); if(!s || runners[s.id]) return;
+  if(!getKey()){ show("einstellungen"); return; }
+  const regions=[...new Set(s.tasks.map(t=>t.region))];
+  const pass = Math.max(0,...s.tasks.map(t=>t.pass))+1;
+  regions.forEach(r=>s.tasks.push({id:uid(),kind:"find",region:r,pass,status:"open"}));
+  logLine(s, `Zusätzlicher Durchgang ${pass} über ${regions.length} Region(en)`);
+  run(s);
+};
+$("#logToggle").onclick = ()=>{ $("#log").classList.toggle("hidden"); $("#logToggle").textContent = $("#log").classList.contains("hidden")? "Protokoll anzeigen":"Protokoll ausblenden"; };
+
+/* ================= Ergebnisanzeige ================= */
+function cost(s){
+  const p = PRICE[s.model]; if(!p) return null;
+  return s.usage.inTok/1e6*p[0] + s.usage.outTok/1e6*p[1] + s.usage.searches*PRICE_SEARCH;
+}
+function renderProgress(s){
+  if(s.id!==db.current) return;
+  const findTotal=s.tasks.length, findDone=s.tasks.filter(t=>t.status==="done"||t.status==="error").length;
+  const orgTotal=s.orgs.length, orgDone=s.orgs.filter(o=>o.status==="done"||o.status==="error").length;
+  const running = !!runners[s.id];
+  // Gewichtung: Phase 1 = 30 %, Phase 2 = 70 %
+  const pct = findTotal? (findDone/findTotal)*30 + (orgTotal? orgDone/orgTotal*70 : 0) : 0;
+  $("#bar").style.width = (s.state==="done"? 100 : Math.min(100,pct))+"%";
+  let txt;
+  if(running){
+    txt = findDone<findTotal ? `Suche Organisationen … Region ${Math.min(findDone+1,findTotal)} von ${findTotal}` : `Suche Ansprechpartner … ${orgDone} von ${orgTotal} Organisationen`;
+  } else txt = ({done:"✓ Suche abgeschlossen", partial:"Suche abgeschlossen, einzelne Schritte mit Fehler", paused:"Angehalten. Mit „Fortsetzen“ geht es dort weiter, wo du aufgehört hast.", error:"Fehler: "+(s.error||""), running:"Unterbrochen. Mit „Fortsetzen“ weitermachen."})[s.state] || "";
+  $("#runText").textContent = txt;
+  $("#pauseBtn").classList.toggle("hidden", !running);
+  $("#resumeBtn").classList.toggle("hidden", running || s.state==="done");
+  $("#moreBtn").classList.toggle("hidden", running);
+  const c = cost(s);
+  $("#usageText").textContent = `${s.usage.calls} AI-Anfragen · ${s.usage.searches} Websuchen · ${Math.round((s.usage.inTok+s.usage.outTok)/1000).toLocaleString("de-DE")} Tsd. Tokens${c!=null? " · ca. "+c.toLocaleString("de-DE",{style:"currency",currency:"USD"})+" (Schätzung)":""}`;
+}
+function renderLog(s){ const el=$("#log"); el.innerHTML = s.log.slice(-80).map(esc).join("<br>"); el.scrollTop = el.scrollHeight; }
+let lightTimer=null;
+function renderResultLight(s){ if(s.id!==db.current) return; clearTimeout(lightTimer); lightTimer=setTimeout(()=>{ renderProgress(s); renderTable(s); },250); }
+
+function renderResult(){
+  const s = current();
+  $("#noResult").classList.toggle("hidden", !!s);
+  $("#resultArea").classList.toggle("hidden", !s);
+  if(!s) return;
+  $("#resTitle").textContent = `${s.spec} · ${s.country}`;
+  const regs=[...new Set(s.tasks.map(t=>t.region))];
+  $("#resSub").textContent = `${s.profile.orgType} · ${regs.length>4? regs.length+" Regionen" : regs.join(", ")} · gestartet ${fmtDate(s.created)}`;
+  renderProgress(s); renderLog(s); renderTable(s);
+}
+function emailCell(c, label){
+  if(!c) return '<span class="nf">wird gesucht …</span>';
+  let h = "";
+  if(c.name) h += `<div class="name">${esc(c.name)}</div>`;
+  if(c.email){
+    const b = c.manual? '<span class="badge b-blue">✎ von Hand</span>' : c.status==="ok"? '<span class="badge b-ok">✓ belegt</span>' : `<span class="badge b-warn" title="${esc(c.warn)}">⚠ prüfen</span>`;
+    h += `<div class="email">${esc(c.email)}</div><div>${b}${c.quelle? ` <a href="${esc(c.quelle)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Quelle ↗</a>`:""}</div>`;
+  } else h += `<div><span class="badge b-none">E-Mail nicht gefunden</span></div>`;
+  if(c.telefon) h += `<div class="small muted">☎ ${esc(c.telefon)}</div>`;
+  return h;
+}
+function filtered(s){
+  const q = norm($("#filter").value), hr=$("#onlyHr").checked, dn=$("#onlyDone").checked;
+  return s.orgs.filter(o=>{
+    if(hr && !(o.personal && o.personal.email)) return false;
+    if(dn && o.status!=="done") return false;
+    if(q && !norm([o.name,o.ort,o.region,o.abteilung].join(" ")).includes(q)) return false;
+    return true;
+  }).sort((a,b)=> a.region.localeCompare(b.region,"de") || a.ort.localeCompare(b.ort,"de") || a.name.localeCompare(b.name,"de"));
+}
+function renderTable(s){
+  const cols = s.cols;
+  $("#thead").innerHTML = `<th>Organisation</th><th>Region</th><th>Abteilung</th><th>${esc(cols[0])}</th><th>${esc(cols[1])}</th><th>${esc(cols[2])}</th><th></th>`;
+  const rows = filtered(s);
+  const st = {all:s.orgs.length, done:s.orgs.filter(o=>o.status==="done").length,
+    hr:s.orgs.filter(o=>o.personal?.email).length, lead:s.orgs.filter(o=>o.leitung?.email).length,
+    warn:s.orgs.filter(o=>["leitung","sekretariat","personal"].some(k=>o[k]?.email && o[k].status==="warn" && !o[k].manual)).length,
+    err:s.orgs.filter(o=>o.status==="error").length};
+  $("#stats").innerHTML = `<span class="badge b-blue">${st.all} Organisationen</span><span class="badge b-ok">${st.done} recherchiert</span>`+
+    `<span class="badge b-ok">${st.hr} mit Personal-E-Mail</span><span class="badge b-ok">${st.lead} mit E-Mail der Leitung</span>`+
+    (st.warn? `<span class="badge b-warn">${st.warn} mit Angaben zum Prüfen</span>`:"")+(st.err? `<span class="badge b-err">${st.err} mit Fehler</span>`:"");
+  $("#countText").textContent = rows.length!==s.orgs.length? `${rows.length} von ${s.orgs.length} angezeigt` : "";
+  if(!rows.length){ $("#tbody").innerHTML = `<tr><td colspan="7" class="muted" style="padding:24px;text-align:center">${s.orgs.length? "Keine Treffer für diesen Filter." : (runners[s.id]? "Die ersten Organisationen erscheinen gleich …" : "Noch keine Organisationen gefunden.")}</td></tr>`; return; }
+  $("#tbody").innerHTML = rows.map(o=>{
+    const pending = o.status==="open"||o.status==="doing";
+    const ph = o.status==="doing"? '<span class="badge b-blue">sucht …</span>' : o.status==="error"? `<span class="badge b-err" title="${esc(o.error)}">Fehler</span>` : '<span class="nf">wartet</span>';
+    return `<tr data-id="${o.id}" style="cursor:pointer">
+      <td><div class="name">${esc(o.name)}</div><div class="small muted">${esc(o.ort)}</div>${o.website? `<a class="small" href="${esc(o.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(host(o.website))} ↗</a>`:""}</td>
+      <td>${esc(o.region)}</td>
+      <td>${esc(o.abteilung||s.spec)}${o.abteilung_url? `<div><a class="small" href="${esc(o.abteilung_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Abteilungsseite ↗</a></div>`:""}${o.stellen?.length? `<div><span class="badge b-blue">${o.stellen.length} Stelle${o.stellen.length>1?"n":""}</span></div>`:""}</td>
+      <td class="cell-c">${pending||o.status==="error"? ph : emailCell(o.leitung)}</td>
+      <td class="cell-c">${pending||o.status==="error"? "" : emailCell(o.sekretariat)}</td>
+      <td class="cell-c">${pending||o.status==="error"? "" : emailCell(o.personal)}</td>
+      <td>${o.status==="done"? `<button class="btn small" data-mail="${o.id}" title="Öffnet dein Mailprogramm mit vorausgefüllten Empfängern. Es wird nichts gesendet.">✉ Entwurf</button>`:""}</td>
+    </tr>`;
+  }).join("");
+}
+$("#filter").oninput = ()=>{ const s=current(); if(s) renderTable(s); };
+$("#onlyHr").onchange = $("#filter").oninput; $("#onlyDone").onchange = $("#filter").oninput;
+$("#tbody").onclick = e=>{
+  const s=current(); if(!s) return;
+  const m = e.target.closest("[data-mail]");
+  if(m){ e.stopPropagation(); openMail(s, s.orgs.find(o=>o.id===m.dataset.mail)); return; }
+  const tr = e.target.closest("tr[data-id]"); if(tr) openDetail(s, tr.dataset.id);
+};
+function openMail(s,o){
+  const to = [o.leitung?.email, o.sekretariat?.email].filter(Boolean);
+  const cc = [o.personal?.email].filter(Boolean);
+  if(!to.length && cc.length){ to.push(cc.shift()); }
+  if(!to.length){ alert("Für diese Organisation wurde keine E-Mail-Adresse gefunden."); return; }
+  const anrede = o.leitung?.name ? `Sehr geehrte/r ${o.leitung.name},` : "Sehr geehrte Damen und Herren,";
+  const body = `${anrede}\n\n\n\nMit freundlichen Grüßen\n`;
+  location.href = `mailto:${to.map(encodeURIComponent).join(",")}?${cc.length? "cc="+cc.map(encodeURIComponent).join(",")+"&":""}subject=${encodeURIComponent("Bewerbung: "+s.spec)}&body=${encodeURIComponent(body)}`;
+}
+
+/* ================= Detaildialog ================= */
+function openDetail(s,id){
+  const o = s.orgs.find(x=>x.id===id); if(!o) return;
+  const block = (k,label)=>{
+    const c = o[k]||{};
+    const b = !c.email? '<span class="badge b-none">E-Mail nicht gefunden</span>' : c.manual? '<span class="badge b-blue">✎ von Hand</span>' : c.status==="ok"? '<span class="badge b-ok">✓ belegt</span>' : `<span class="badge b-warn">⚠ prüfen: ${esc(c.warn||"")}</span>`;
+    return `<div class="contact"><h3>${esc(label)} ${b}</h3>
+      <div class="grid">
+        <div><label class="f small">Name</label><input type="text" data-k="${k}" data-f="name" value="${esc(c.name)}"></div>
+        <div><label class="f small">Funktion</label><input type="text" data-k="${k}" data-f="funktion" value="${esc(c.funktion)}"></div>
+        <div><label class="f small">E-Mail</label><input type="text" data-k="${k}" data-f="email" value="${esc(c.email)}"></div>
+        <div><label class="f small">Telefon</label><input type="text" data-k="${k}" data-f="telefon" value="${esc(c.telefon)}"></div>
+      </div>
+      ${c.quelle? `<div class="small" style="margin-top:8px">Quelle: <a href="${esc(c.quelle)}" target="_blank" rel="noopener">${esc(c.quelle)}</a></div>`:""}
+      ${c.zitat? `<div class="quote">„${esc(c.zitat)}“</div>`:""}
+    </div>`;
+  };
+  $("#detailBody").innerHTML = `
+    <h2>${esc(o.name)}</h2>
+    <div class="muted">${esc(o.ort)} · ${esc(o.region)}</div>
+    <div class="kv">
+      <div>Abteilung</div><div>${esc(o.abteilung||s.spec)}${o.abteilung_url? ` · <a href="${esc(o.abteilung_url)}" target="_blank" rel="noopener">Seite öffnen ↗</a>`:""}</div>
+      <div>Website</div><div>${o.website? `<a href="${esc(o.website)}" target="_blank" rel="noopener">${esc(o.website)}</a>`:"–"}</div>
+      <div>Stellenanzeigen</div><div>${o.stellen?.length? o.stellen.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titel)} ↗</a>`).join("<br>") : "keine gefunden"}</div>
+      <div>Recherchiert</div><div>${o.checked? fmtDate(o.checked) : "noch nicht"}${o.hinweis? `<div class="small muted">${esc(o.hinweis)}</div>`:""}${o.error? `<div class="small" style="color:var(--red)">${esc(o.error)}</div>`:""}</div>
+    </div>
+    ${block("leitung", s.cols[0])}${block("sekretariat", s.cols[1])}${block("personal", s.cols[2])}
+    <div class="row" style="justify-content:space-between;margin-top:16px">
+      <div class="row">
+        <button class="btn danger" id="dDel">Entfernen</button>
+        <button class="btn" id="dRedo">Ansprechpartner neu suchen</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="dClose">Schließen</button>
+        <button class="btn primary" id="dSave">Änderungen speichern</button>
+      </div>
+    </div>`;
+  const dlg = $("#detail"); dlg.showModal();
+  $("#dClose").onclick = ()=>dlg.close();
+  $("#dSave").onclick = ()=>{
+    $$("#detailBody input[data-k]").forEach(inp=>{
+      const k=inp.dataset.k, f=inp.dataset.f; o[k] = o[k]||{status:"none"};
+      const v = inp.value.trim();
+      if((o[k][f]||"")!==v){ o[k][f]=v; o[k].manual = true; o[k].warn=""; }
+    });
+    if(o.status!=="done" && ["leitung","sekretariat","personal"].some(k=>o[k]?.manual)) o.status="done";
+    save(true); renderTable(s); dlg.close();
+  };
+  $("#dDel").onclick = ()=>{ if(confirm("Diese Organisation aus der Liste entfernen?")){ s.orgs = s.orgs.filter(x=>x!==o); save(true); renderTable(s); dlg.close(); } };
+  $("#dRedo").onclick = ()=>{
+    if(runners[s.id]){ alert("Bitte warten, bis die laufende Suche fertig oder angehalten ist."); return; }
+    ["leitung","sekretariat","personal"].forEach(k=>{ if(o[k] && !o[k].manual) delete o[k]; });
+    o.status="open"; dlg.close(); run(s);
+  };
+}
+
+/* ================= Verlauf ================= */
+function renderHistory(){
+  const el = $("#histList");
+  if(!db.searches.length){ el.innerHTML='<p class="muted" style="margin:0">Noch keine Suchen gespeichert.</p>'; return; }
+  el.innerHTML = db.searches.map(s=>{
+    const hr = s.orgs.filter(o=>o.personal?.email).length;
+    const st = runners[s.id]? '<span class="badge b-blue">läuft</span>' : s.state==="done"? '<span class="badge b-ok">fertig</span>' : '<span class="badge b-warn">nicht abgeschlossen</span>';
+    return `<div class="hist"><div><b>${esc(s.spec)} · ${esc(s.country)}</b> ${st}<div class="small muted">${fmtDate(s.created)} · ${s.orgs.length} Organisationen · ${hr} mit Personal-E-Mail</div></div>
+      <div class="row"><button class="btn small" data-open="${s.id}">Öffnen</button><button class="btn small danger" data-del="${s.id}">Löschen</button></div></div>`;
+  }).join("");
+}
+$("#histList").onclick = e=>{
+  const o=e.target.closest("[data-open]"), d=e.target.closest("[data-del]");
+  if(o){ db.current=o.dataset.open; save(); show("ergebnis"); }
+  if(d && confirm("Diese Suche mit allen Ergebnissen löschen?")){
+    const id=d.dataset.del; if(runners[id]) runners[id].abort.abort();
+    db.searches=db.searches.filter(s=>s.id!==id); if(db.current===id) db.current=db.searches[0]?.id||null; save(true); renderHistory();
+  }
+};
+$("#backupBtn").onclick = ()=>download(`recruiter-pro-sicherung-${new Date().toISOString().slice(0,10)}.json`, new Blob([JSON.stringify(db,null,1)],{type:"application/json"}));
+$("#restoreFile").onchange = async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const d = JSON.parse(await f.text());
+    if(!d || !Array.isArray(d.searches)) throw new Error("Keine Recruiter-Pro-Sicherung");
+    const known = new Set(db.searches.map(s=>s.id)); let n=0;
+    for(const s of d.searches){ if(!known.has(s.id)){ db.searches.push(s); n++; } }
+    db.searches.sort((a,b)=>b.created-a.created); save(true); renderHistory();
+    alert(`${n} Suche(n) geladen.`);
+  }catch(err){ alert("Sicherung konnte nicht geladen werden: "+err.message); }
+  e.target.value="";
+};
+
+/* ================= Export ================= */
+function exportRows(s){
+  const c = s.cols;
+  const stat = x=> !x||!x.email? "nicht gefunden" : x.manual? "von Hand" : x.status==="ok"? "belegt" : "prüfen"+(x.warn? " ("+x.warn+")":"");
+  const head = ["Organisation","Ort","Region","Land","Abteilung","Link Abteilung","Website",
+    c[0]+": Name",c[0]+": E-Mail",c[0]+": Telefon",c[0]+": Prüfstatus",c[0]+": Quelle",
+    c[1]+": Name",c[1]+": E-Mail",c[1]+": Telefon",c[1]+": Prüfstatus",c[1]+": Quelle",
+    c[2]+": Name",c[2]+": E-Mail",c[2]+": Telefon",c[2]+": Prüfstatus",c[2]+": Quelle",
+    "Stellenanzeigen","Recherchiert am","Hinweis"];
+  const rows = filtered(s).map(o=>{
+    const L=o.leitung||{}, S=o.sekretariat||{}, P=o.personal||{};
+    return [o.name,o.ort,o.region,s.country,o.abteilung||s.spec,o.abteilung_url,o.website,
+      L.name,L.email,L.telefon,stat(L),L.quelle,
+      S.name,S.email,S.telefon,stat(S),S.quelle,
+      P.name,P.email,P.telefon,stat(P),P.quelle,
+      (o.stellen||[]).map(x=>x.url).join(" "), o.checked? new Date(o.checked).toLocaleDateString("de-DE"):"", o.hinweis||o.error||""].map(v=>v==null?"":String(v));
+  });
+  return [head, ...rows];
+}
+function fileBase(s){ return ("Recruiter-Pro_"+s.spec+"_"+s.country+"_"+new Date().toISOString().slice(0,10)).replace(/[^\wäöüÄÖÜß.-]+/g,"_"); }
+$("#exportCsv").onclick = ()=>{
+  const s=current(); if(!s) return;
+  const csv = exportRows(s).map(r=>r.map(v=>/[";\n\r]/.test(v)? '"'+v.replace(/"/g,'""')+'"' : v).join(";")).join("\r\n");
+  download(fileBase(s)+".csv", new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}));
+};
+$("#exportXlsx").onclick = ()=>{ const s=current(); if(!s) return; download(fileBase(s)+".xlsx", makeXlsx(exportRows(s), s.spec.slice(0,31))); };
+function download(name, blob){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000);
+}
+
+/* ---- Minimaler XLSX-Schreiber (ohne Fremdbibliothek) ---- */
+function xmlEsc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,""); }
+function colName(i){ let s=""; i++; while(i>0){ const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=Math.floor((i-1)/26); } return s; }
+function makeXlsx(rows, sheetName){
+  sheetName = xmlEsc((sheetName||"Ergebnisse").replace(/[\\\/\?\*\[\]:]/g," ")) || "Ergebnisse";
+  const widths = rows[0].map((_,ci)=>Math.min(60, Math.max(10, ...rows.slice(0,200).map(r=>(r[ci]||"").length+2))));
+  let sd = "";
+  rows.forEach((r,ri)=>{
+    sd += `<row r="${ri+1}">`;
+    r.forEach((v,ci)=>{
+      const ref = colName(ci)+(ri+1);
+      if(ri>0 && /^https?:\/\/\S+$/.test(v) && v.length<250){
+        sd += `<c r="${ref}" t="str" s="2"><f>${xmlEsc('HYPERLINK("'+v.replace(/"/g,'""')+'")')}</f><v>${xmlEsc(v)}</v></c>`;
+      } else if(v!==""){
+        sd += `<c r="${ref}" t="inlineStr"${ri===0?' s="1"':''}><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
+      }
+    });
+    sd += `</row>`;
+  });
+  const files = {
+    "[Content_Types].xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+    "_rels/.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${sheetName}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+    "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+    "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><u/><sz val="11"/><color rgb="FF2F5BEA"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE9EEFE"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+    "xl/worksheets/sheet1.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${sd}</sheetData><autoFilter ref="A1:${colName(rows[0].length-1)}${rows.length}"/></worksheet>`,
+  };
+  return zipStore(files, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+}
+const CRC = (()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(b){ let c=0xFFFFFFFF; for(let i=0;i<b.length;i++) c = CRC[(c^b[i])&0xFF]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zipStore(files, mime){
+  const enc = new TextEncoder(), parts=[], central=[]; let offset=0;
+  const d=new Date(), time=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1), date=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  for(const [name, content] of Object.entries(files)){
+    const nb=enc.encode(name), data=enc.encode(content), crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+    h.setUint16(10,time,true); h.setUint16(12,date,true); h.setUint32(14,crc,true); h.setUint32(18,data.length,true); h.setUint32(22,data.length,true);
+    h.setUint16(26,nb.length,true); h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer), nb, data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+    c.setUint16(12,time,true); c.setUint16(14,date,true); c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true);
+    c.setUint16(28,nb.length,true); c.setUint16(30,0,true); c.setUint16(32,0,true); c.setUint16(34,0,true); c.setUint16(36,0,true); c.setUint32(38,0,true); c.setUint32(42,offset,true);
+    central.push(new Uint8Array(c.buffer), nb);
+    offset += 30+nb.length+data.length;
+  }
+  const csize = central.reduce((a,b)=>a+b.length,0);
+  const e=new DataView(new ArrayBuffer(22)), n=Object.keys(files).length;
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,n,true); e.setUint16(10,n,true); e.setUint32(12,csize,true); e.setUint32(16,offset,true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], {type:mime});
+}
+
+/* ================= Start ================= */
+fillPresetSelect(); fillRegions(); updateEngineState();
+// Eine beim Schließen laufende Suche gilt als unterbrochen
+db.searches.forEach(s=>{ if(s.state==="running") s.state="paused"; });
+if(db.current && current()) { /* letzte Suche bleibt verfügbar */ }
+window.addEventListener("beforeunload", e=>{ if(Object.keys(runners).length){ save(true); e.preventDefault(); e.returnValue=""; } });
+</script>
+</body>
+</html>
