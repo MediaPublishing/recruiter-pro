@@ -41,6 +41,10 @@ Schlüssel werden getrennt von der Datenbank in einer nur für den Nutzer lesbar
 
 Alle Daten in den Screenshots sind frei erfunden.
 
+## Download
+
+Für macOS gibt es unter [Releases](https://github.com/MediaPublishing/recruiter-pro/releases) ein signiertes und notarisiertes DMG (Apple Silicon und Intel). DMG öffnen und Recruiter Pro in den Ordner Programme ziehen.
+
 ## Bauen und starten
 
 Voraussetzung: [Rust](https://rustup.rs) (stable).
@@ -60,6 +64,13 @@ cargo run --release -- --screenshot docs/screenshots/start.png --page start --si
 Seiten: `start`, `auftrag`, `recherche`, `pruefen`, `anschreiben`, `nachhalten`, `datenbank`, `datenschutz`, `einstellungen`, `hilfe`.
 
 Tests: `cargo test`
+
+macOS-Paket (Universal-App, Developer-ID-Signatur, DMG; optional Notarisierung und GitHub-Release):
+
+```sh
+packaging/macos.sh
+NOTARY_PROFILE=<Profil> PUBLISH=1 packaging/macos.sh
+```
 
 ## Daten
 

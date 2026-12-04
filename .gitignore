@@ -4,3 +4,4 @@
 *.eml
 .env*
 schluessel.json
+/dist
