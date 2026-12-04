@@ -89,14 +89,12 @@ impl RecruiterApp {
                 for (i, (p, title, sub)) in Page::STEPS.iter().enumerate() {
                     let done = self.step_done(*p);
                     ui.horizontal(|ui| {
-                        let (txt, col) = if done { (" ".to_string(), GREEN) } else { (format!("{}", i + 1), MUTED) };
-                        let fr = egui::Frame::new().fill(col.gamma_multiply(0.14)).corner_radius(CornerRadius::same(12)).inner_margin(Margin::symmetric(8, 2)).show(ui, |ui| {
-                            ui.set_min_width(10.0);
-                            ui.label(b(txt).color(col));
-                        });
                         if done {
-                            draw_check(ui.painter(), fr.response.rect.center(), GREEN);
+                            step_badge(ui, 24.0, true, i + 1, GREEN, Color32::WHITE);
+                        } else {
+                            step_badge(ui, 24.0, false, i + 1, Color32::from_rgb(234, 236, 242), MUTED);
                         }
+                        ui.add_space(2.0);
                         if ui.link(b(*title).color(ACCENT)).clicked() {
                             goto = Some(*p);
                         }

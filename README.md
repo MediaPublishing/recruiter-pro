@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="96" alt="Recruiter Pro Logo">
+
 # Recruiter Pro
 
 Desktop-App für Personalvermittler: Zielorganisationen recherchieren, Ansprechpartner prüfen, Anschreiben freigeben und nachhalten. Für jede Branche und jedes Land, mit AI direkt in der App und einer geführten Oberfläche in fünf Schritten.

@@ -729,10 +729,48 @@ pub(crate) fn chip(ui: &mut egui::Ui, text: &str, color: Color32) {
     pill(ui, RichText::new(text).color(color).size(12.5), color.gamma_multiply(0.12));
 }
 
-/// A check mark drawn with lines, so it looks the same with every font.
-pub(crate) fn draw_check(p: &egui::Painter, c: egui::Pos2, color: Color32) {
-    let pts = vec![c + egui::vec2(-6.0, 0.0), c + egui::vec2(-2.0, 4.5), c + egui::vec2(6.5, -5.0)];
-    p.add(egui::Shape::line(pts, Stroke::new(2.4, color)));
+/// A check mark drawn with lines, scaled to the circle it sits in (same look with every font).
+pub(crate) fn logo(ui: &mut egui::Ui, size: f32) -> egui::Response {
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(size, size), egui::Sense::hover());
+    let p = ui.painter();
+    p.rect_filled(rect, CornerRadius::same((size * 0.26) as u8), ACCENT);
+    let at = |x: f32, y: f32| rect.min + egui::vec2(x * size, y * size);
+    let w = Color32::WHITE;
+    let (c, r) = (at(0.45, 0.45), 0.205 * size);
+    let handle = Stroke::new(0.095 * size, w);
+    p.line_segment([at(0.60, 0.60), at(0.75, 0.75)], handle);
+    p.circle_filled(at(0.75, 0.75), 0.0475 * size, w);
+    p.circle_stroke(c, r - 0.0325 * size, Stroke::new(0.065 * size, w));
+    p.circle_filled(at(0.45, 0.405), 0.058 * size, w);
+    // Schultern: oberer Teil einer Ellipse, im Ring abgeschnitten
+    let inner = r - 0.061 * size;
+    let mut pts = Vec::new();
+    for i in 0..=24 {
+        let a = std::f32::consts::PI * (1.0 + i as f32 / 24.0);
+        let q = egui::pos2(c.x + a.cos() * 0.115 * size, c.y + 0.1575 * size + a.sin() * 0.1125 * size);
+        if (q - c).length() <= inner { pts.push(q); }
+    }
+    if pts.len() > 2 { p.add(egui::Shape::convex_polygon(pts, w, Stroke::NONE)); }
+    resp
+}
+
+pub(crate) fn draw_check(p: &egui::Painter, c: egui::Pos2, size: f32, color: Color32) {
+    let k = size / 24.0;
+    let pts = vec![c + egui::vec2(-5.0, 0.3) * k, c + egui::vec2(-1.6, 3.7) * k, c + egui::vec2(5.2, -3.6) * k];
+    p.add(egui::Shape::line(pts, Stroke::new(2.2 * k.max(0.9), color)));
+}
+
+/// A perfectly round step marker: a check when done, otherwise the step number.
+pub(crate) fn step_badge(ui: &mut egui::Ui, size: f32, done: bool, number: usize, fill: Color32, fg: Color32) -> egui::Response {
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(size, size), egui::Sense::hover());
+    let p = ui.painter();
+    p.circle_filled(rect.center(), size / 2.0, fill);
+    if done {
+        draw_check(p, rect.center(), size, fg);
+    } else {
+        p.text(rect.center(), egui::Align2::CENTER_CENTER, number.to_string(), egui::FontId::new(size * 0.52, bold_family()), fg);
+    }
+    resp
 }
 
 pub(crate) fn pill(ui: &mut egui::Ui, text: RichText, fill: Color32) -> egui::Response {
@@ -1004,9 +1042,7 @@ impl RecruiterApp {
 
     fn nav_compact(&mut self, ui: &mut egui::Ui) {
         ui.vertical_centered(|ui| {
-            egui::Frame::new().fill(ACCENT).corner_radius(CornerRadius::same(9)).inner_margin(Margin::symmetric(12, 5)).show(ui, |ui| {
-                ui.label(b("R").size(19.0).color(Color32::WHITE));
-            });
+            logo(ui, 36.0);
             ui.add_space(14.0);
             let mut go = None;
             let item = |ui: &mut egui::Ui, selected: bool, text: String, fg: Color32, bg: Color32, tip: &str| -> bool {
@@ -1028,21 +1064,30 @@ impl RecruiterApp {
                 if !done {
                     first_open = false;
                 }
-                let (txt, fg, bg) = if done {
-                    ("✔".to_string(), Color32::WHITE, Color32::from_rgb(22, 120, 80))
+                let selected = self.page == *p;
+                let (fg, bg) = if done {
+                    (Color32::WHITE, GREEN)
+                } else if selected {
+                    (ACCENT, Color32::WHITE)
                 } else if suggested {
-                    (format!("{}", i + 1), Color32::WHITE, Color32::from_rgb(40, 60, 130))
+                    (Color32::WHITE, ACCENT)
                 } else {
-                    (format!("{}", i + 1), NAV_TEXT, Color32::from_rgb(32, 40, 62))
+                    (NAV_TEXT, Color32::from_rgb(40, 50, 75))
                 };
-                let label = if done { String::new() } else { txt };
-                let before = ui.cursor().min;
-                if item(ui, self.page == *p, label, fg, bg, &format!("Schritt {} · {title}\n{sub}", i + 1)) {
-                    go = Some(*p);
+                let (rect, resp) = ui.allocate_exact_size(egui::vec2(48.0, 40.0), egui::Sense::click());
+                if selected || resp.hovered() {
+                    ui.painter().rect_filled(rect, CornerRadius::same(10), if selected { ACCENT } else { Color32::from_rgb(30, 38, 60) });
                 }
+                let c = rect.center();
+                ui.painter().circle_filled(c, 13.0, if selected && !done { Color32::WHITE } else { bg });
                 if done {
-                    let r = egui::Rect::from_min_size(egui::pos2(ui.max_rect().center().x - 24.0, before.y), egui::vec2(48.0, 40.0));
-                    draw_check(ui.painter(), r.center(), Color32::WHITE);
+                    draw_check(ui.painter(), c, 26.0, fg);
+                } else {
+                    ui.painter().text(c, egui::Align2::CENTER_CENTER, (i + 1).to_string(), egui::FontId::new(13.5, bold_family()), fg);
+                }
+                let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(format!("Schritt {} · {title}\n{sub}", i + 1));
+                if resp.clicked() {
+                    go = Some(*p);
                 }
                 ui.add_space(2.0);
             }
@@ -1067,9 +1112,7 @@ impl RecruiterApp {
 
     fn nav(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
-            egui::Frame::new().fill(ACCENT).corner_radius(CornerRadius::same(9)).inner_margin(Margin::symmetric(10, 5)).show(ui, |ui| {
-                ui.label(b("R").size(19.0).color(Color32::WHITE));
-            });
+            logo(ui, 38.0);
             ui.vertical(|ui| {
                 ui.spacing_mut().item_spacing.y = 1.0;
                 ui.label(b("Recruiter Pro").size(17.0).color(Color32::WHITE));
@@ -1116,22 +1159,17 @@ impl RecruiterApp {
                 .show(ui, |ui| {
                     ui.set_width(206.0);
                     ui.horizontal(|ui| {
-                        let (txt, col, bg) = if done {
-                            ("✔".to_string(), Color32::WHITE, GREEN)
+                        let (fg, bg) = if done {
+                            (Color32::WHITE, GREEN)
                         } else if selected {
-                            (format!("{}", i + 1), ACCENT, Color32::WHITE)
+                            (ACCENT, Color32::WHITE)
                         } else if suggested {
-                            (format!("{}", i + 1), Color32::WHITE, ACCENT)
+                            (Color32::WHITE, ACCENT)
                         } else {
-                            (format!("{}", i + 1), NAV_TEXT, Color32::from_rgb(40, 50, 75))
+                            (NAV_TEXT, Color32::from_rgb(40, 50, 75))
                         };
-                        let fr = egui::Frame::new().fill(bg).corner_radius(CornerRadius::same(12)).inner_margin(Margin::symmetric(7, 2)).show(ui, |ui| {
-                            ui.set_min_width(10.0);
-                            ui.label(b(if done { " ".to_string() } else { txt }).size(12.5).color(col));
-                        });
-                        if done {
-                            draw_check(ui.painter(), fr.response.rect.center(), Color32::WHITE);
-                        }
+                        step_badge(ui, 24.0, done, i + 1, bg, fg);
+                        ui.add_space(2.0);
                         ui.vertical(|ui| {
                             ui.spacing_mut().item_spacing.y = 0.0;
                             ui.label(b(*title).size(14.0).color(if selected { Color32::WHITE } else { Color32::from_gray(225) }));

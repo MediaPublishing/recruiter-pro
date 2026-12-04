@@ -39,6 +39,7 @@ fn main() -> eframe::Result<()> {
 
     let mut viewport = egui::ViewportBuilder::default()
         .with_title("Recruiter Pro")
+        .with_icon(app_icon())
         .with_inner_size(size)
         .with_min_inner_size([1000.0, 640.0]);
     let mut options = eframe::NativeOptions::default();
@@ -64,4 +65,10 @@ fn main() -> eframe::Result<()> {
         options,
         Box::new(move |cc| Ok(Box::new(app::RecruiterApp::new(cc, screenshot, page)))),
     )
+}
+
+fn app_icon() -> egui::IconData {
+    let img = image::load_from_memory(include_bytes!("../assets/icon.png")).expect("Icon").to_rgba8();
+    let (width, height) = img.dimensions();
+    egui::IconData { rgba: img.into_raw(), width, height }
 }
