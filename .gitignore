@@ -1,0 +1,6 @@
+/target
+/shots
+.DS_Store
+*.eml
+.env*
+schluessel.json
